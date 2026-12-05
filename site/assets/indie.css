@@ -810,3 +810,25 @@ body.indie .i-route > a.none:hover { background: color-mix(in srgb, var(--ink) 1
   .i-route5 > .go-next { border-left: 0; }
   .i-route5 > :is(.go-next, .go-latest) { border-top: 1px solid var(--ink); }
 }
+
+/* Newer / older on the entries and division pages: plain labels like the
+   entry route, greyed out when there's nowhere to go */
+.i-route.i-route2 > a:not(.all) { display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px 6px; }
+
+/* an empty list: the line reads from the left on any screen */
+.i-docs li.none { color: var(--ink-soft); }
+.i-docs li.none > span:empty { display: none; }
+.i-docs li.none > span:not(:empty) { grid-column: 1 / -1; }
+
+/* phones: the divider tabs stay, a narrow strip down the right of the paper */
+@media (max-width: 719px) {
+  body.indie .pile-wrap { grid-template-columns: minmax(0, 1fr) 30px; }
+  body.indie .tabs { display: flex; margin-left: -2px; top: 90px; gap: 5px; }
+  body.indie .tab { width: 32px; padding: 8px 0 10px 2px; gap: 6px; font-size: 10px; letter-spacing: .1em; }
+  body.indie .tab .insignia { width: 16px; height: 16px; }
+  body.indie .tab:hover { transform: translateX(3px); }
+  body.indie .tab[aria-current] { transform: translateX(5px); }
+  /* the paper is narrower beside the tabs: the one-line title scales to fit */
+  body.indie .i-hero .i-title { font-size: clamp(22px, 7.4vw, 32px); }
+  body.indie .sheet-foot > span:empty { display: none; }
+}

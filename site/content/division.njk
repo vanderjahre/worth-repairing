@@ -41,16 +41,16 @@ permalink: "{{ dp.url }}"
             </ul>
 
             <div class="i-endmatter">
-              <nav class="i-route" aria-label="More from this division">
+              <nav class="i-route i-route2" aria-label="More from this division">
               {%- if dp.newer %}
-                <a href="{{ dp.newer.url }}" rel="prev"><span class="label">◂ Newer</span><span class="no">sheet {{ dp.newer.page }} of {{ dp.pages }}</span><span class="t">{{ dp.newer.span.first | ymd }} to {{ dp.newer.span.last | ymd }}</span></a>
+                <a href="{{ dp.newer.url }}" rel="prev"><span class="label">◂ Newer</span></a>
               {%- else %}
-                <a class="none" aria-disabled="true"><span class="label">◂ Newer</span><span class="no">nothing newer on file</span><span class="t">this is the latest</span></a>
+                <a class="none" aria-disabled="true"><span class="label">◂ Newer</span></a>
               {%- endif %}
               {%- if dp.older %}
-                <a href="{{ dp.older.url }}" rel="next"><span class="label">Older ▸</span><span class="no">sheet {{ dp.older.page }} of {{ dp.pages }}</span><span class="t">{{ dp.older.span.first | ymd }} to {{ dp.older.span.last | ymd }}</span></a>
+                <a href="{{ dp.older.url }}" rel="next"><span class="label">Older ▸</span></a>
               {%- else %}
-                <a class="none" aria-disabled="true"><span class="label">Older ▸</span><span class="no">nothing older on file</span><span class="t">that's the first one</span></a>
+                <a class="none" aria-disabled="true"><span class="label">Older ▸</span></a>
               {%- endif %}
                 <a class="all" href="{{ site.links.entries }}">all entries, every division</a>
               </nav>

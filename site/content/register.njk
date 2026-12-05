@@ -39,18 +39,18 @@ permalink: "/entries/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber 
             </ul>
 
             <div class="i-endmatter">
-              <nav class="i-route" aria-label="More entries">
+              <nav class="i-route i-route2" aria-label="More entries">
               {%- set newer = pagination.pages[pagination.pageNumber - 1] if p > 1 else null %}
               {%- set older = pagination.pages[pagination.pageNumber + 1] if p < n else null %}
               {%- if newer %}
-                <a href="{{ pagination.href.previous }}" rel="prev"><span class="label">◂ Newer</span><span class="no">sheet {{ p - 1 }} of {{ n }}</span><span class="t">{{ newer[0].date | ymd }} to {{ (newer | last).date | ymd }}</span></a>
+                <a href="{{ pagination.href.previous }}" rel="prev"><span class="label">◂ Newer</span></a>
               {%- else %}
-                <a class="none" aria-disabled="true"><span class="label">◂ Newer</span><span class="no">nothing newer on file</span><span class="t">this is the latest</span></a>
+                <a class="none" aria-disabled="true"><span class="label">◂ Newer</span></a>
               {%- endif %}
               {%- if older %}
-                <a href="{{ pagination.href.next }}" rel="next"><span class="label">Older ▸</span><span class="no">sheet {{ p + 1 }} of {{ n }}</span><span class="t">{{ older[0].date | ymd }}{% if older.length > 1 %} to {{ (older | last).date | ymd }}{% endif %}</span></a>
+                <a href="{{ pagination.href.next }}" rel="next"><span class="label">Older ▸</span></a>
               {%- else %}
-                <a class="none" aria-disabled="true"><span class="label">Older ▸</span><span class="no">nothing older on file</span><span class="t">that's the first one</span></a>
+                <a class="none" aria-disabled="true"><span class="label">Older ▸</span></a>
               {%- endif %}
               </nav>
             </div>
