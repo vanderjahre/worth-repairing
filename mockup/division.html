@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Division — Function Follows</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/ff.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<!-- Mockup: one page for every division, picked by ?d=amr. In the real site
+     Eleventy generates /divisions/amr/ etc. from data/divisions.json. -->
+<body data-division="amr">
+
+<main class="pile-wrap">
+  <div class="pile unpaged">
+    <section class="sheet">
+      <div class="sheet-inner">
+        <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+
+        <header class="sheet-head">
+          <div class="head-top">
+            <a class="brand" href="index.html" aria-label="Function Follows, home">
+              <span class="gear-mark"></span>
+              <span class="brand-word">FUNCTION FOLLOWS<small>OPERATOR'S MANUAL · VOL. 01</small></span>
+            </a>
+            <span></span>
+            <nav class="nav" aria-label="Primary">
+              <a href="index.html#registry" aria-current="page"><span class="n">01</span>Registry</a>
+              <a href="index.html#index"><span class="n">02</span>Documents</a>
+              <a href="index.html#operator"><span class="n">03</span>Operator</a>
+            </nav>
+          </div>
+          <div class="head-fields">
+            <div><div class="label">Subject</div><div class="val" data-f="subject">Division index</div></div>
+            <div><div class="label">Doc. No.</div><div class="val" data-f="docno">AMR-000</div></div>
+            <div><div class="label">Sheet</div><div class="val" data-f="sheet">01 of 01</div></div>
+            <div><div class="label">Date</div><div class="val">2026.12.03</div></div>
+            <div><div class="label">By</div><div class="val">OP-01</div></div>
+          </div>
+        </header>
+        <div class="hazard" aria-hidden="true"></div>
+
+        <div class="grid-paper">
+          <div class="flow">
+
+            <section class="div-hero">
+              <div>
+                <div class="label" style="color:inherit;opacity:.85">Division index</div>
+                <div class="div-code worn misreg" data-f="code">AMR</div>
+                <h1 data-f="name">Applied Matter Research</h1>
+              </div>
+              <span class="insignia worn" data-f="insignia" data-insignia="amr"></span>
+            </section>
+
+            <p class="doc-abstract" data-f="mandate"></p>
+
+            <div class="summary">
+              <div class="rail-box">
+                <h3>DIVISION RECORD</h3>
+                <dl data-f="record"></dl>
+              </div>
+              <div class="rail-box">
+                <h3>SERVICE LOG</h3>
+                <dl data-f="log"></dl>
+              </div>
+              <div class="rail-box">
+                <h3>SERIAL</h3>
+                <dl>
+                  <div><dt>Form</dt><dd>FF-010</dd></div>
+                  <div><dt>Copy</dt><dd>Uncontrolled</dd></div>
+                </dl>
+                <div style="padding:0 10px 10px"><span class="barcode" data-f="barcode" style="height:34px;width:100%"></span></div>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <span class="num">§1</span>
+              <h2>Documents on file</h2>
+              <span class="label" data-f="count"></span>
+            </div>
+
+            <table class="doc-index">
+              <thead><tr><th>Doc. No.</th><th>Title</th><th>Type</th><th>Issued</th></tr></thead>
+              <tbody data-f="docs"></tbody>
+            </table>
+
+            <div class="end-mark">— End of division index —</div>
+
+          </div>
+        </div>
+
+        <footer class="sheet-foot">
+          <div>
+            <p class="label"><b>Form FF-010</b> · Rev. 12/26</p>
+            <p class="label">Uncontrolled copy when printed · <a href="#">RSS</a></p>
+          </div>
+          <span></span>
+          <span class="barcode" data-barcode="FUNCTIONFOLLOWS"></span>
+          <span class="pg" data-f="pg">1/1</span>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabs" aria-label="Divisions">
+    <a class="tab" href="division.html?d=rmd" data-division="rmd" title="Reconstructive Maintenance Division"><span class="insignia" data-insignia="rmd"></span><span>RMD</span></a>
+    <a class="tab" href="division.html?d=amr" data-division="amr" title="Applied Matter Research"><span class="insignia" data-insignia="amr"></span><span>AMR</span></a>
+    <a class="tab" href="division.html?d=sfd" data-division="sfd" title="Synthetic Folklore Division"><span class="insignia" data-insignia="sfd"></span><span>SFD</span></a>
+    <a class="tab" href="division.html?d=tnr" data-division="tnr" title="Tactile Novelty Research"><span class="insignia" data-insignia="tnr"></span><span>TNR</span></a>
+    <a class="tab" href="division.html?d=rcd" data-division="rcd" title="Residual Calibration Division"><span class="insignia" data-insignia="rcd"></span><span>RCD</span></a>
+  </nav>
+</main>
+
+<aside class="condition" aria-label="Operator controls">
+  <header><span>SURFACE COND.</span><span id="cond-val">0.45</span></header>
+  <div class="knob-wrap"></div>
+  <div class="state"><b id="cond-word">FIELD WORN</b><span>EFF <span id="cond-eff">0.45</span></span></div>
+  <button class="marg-toggle" type="button" role="switch" aria-checked="false"><span>MARGINALIA</span><span class="sw"><i></i></span></button>
+</aside>
+
+<script src="assets/divisions.js"></script>
+<script>
+  // Mockup stand-in for the Eleventy template: fill the sheet from the registry.
+  (() => {
+    const q = new URLSearchParams(location.search).get("d");
+    const key = FF.DIVISIONS[q] ? q : "amr";
+    const d = FF.DIVISIONS[key];
+    const f = (name) => document.querySelector(`[data-f="${name}"]`);
+
+    document.body.dataset.division = key;
+    document.body.dataset.doc = `${d.code}-000`;
+    document.title = `${d.code} · ${d.name} — Function Follows`;
+    document.querySelector(`.tab[data-division="${key}"]`).setAttribute("aria-current", "true");
+
+    f("subject").textContent = `Division index · ${d.name}`;
+    f("docno").textContent = `${d.code}-000`;
+    f("code").textContent = d.code;
+    f("name").textContent = d.name;
+    f("insignia").dataset.insignia = key;
+    f("mandate").textContent = d.mandate;
+    f("barcode").dataset.barcode = `${d.code}-000`;
+    f("count").innerHTML = `<b>${FF.pad(d.docs.length)}</b> on file`;
+
+    const row = ([k, v]) => `<div><dt>${k}</dt><dd>${FF.esc(v)}</dd></div>`;
+    f("record").innerHTML = [["Code", d.code], ["Status", d.status], ["Established", d.est],
+      ["Documents", FF.pad(d.docs.length)], ["Surface factor", `× ${d.factor.toFixed(2)}`]].map(row).join("");
+    f("log").innerHTML = d.docs.slice(0, 3).map(([no, , , date]) => [date, `${no} filed`]).map(row).join("") +
+      (d.status === "Dormant" ? row(["2026.11", "Placed dormant"]) : "");
+
+    f("docs").innerHTML = d.docs.map(([no, title, type, date, href]) =>
+      `<tr class="doc" data-division="${key}"${href ? ` onclick="location.href='${href}'"` : ""}>
+         <td class="docno">${no}</td>
+         <td class="title"><a href="${href || "#"}">${FF.esc(title)}</a></td>
+         <td class="type">${type}</td>
+         <td class="date">${date}</td>
+       </tr>`).join("");
+
+    // a few handwritten notes; in the real site these come from front matter
+    const NOTES = {
+      rmd: ["mandate", "note", "everything breaks eventually"],
+      amr: ["mandate", "note", "burn ointment: top drawer"],
+      sfd: ["mandate", "note", "back in spring?"],
+      tnr: ["mandate", "note", "too many felt mice"],
+      rcd: ["mandate", "note", "read these slowly"],
+    };
+    const [where, attr, text] = NOTES[key];
+    f(where).dataset[attr] = text;
+    f("code").dataset.doodle = { rmd: "gear", amr: "anvil", sfd: "star", tnr: "spiral", rcd: "cube" }[key];
+    f("code").dataset.doodleAt = "440,10";
+  })();
+</script>
+<script src="assets/paper.js" data-toys="assets/toys.js"></script>
+</body>
+</html>

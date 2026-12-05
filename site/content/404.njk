@@ -1,0 +1,24 @@
+---
+permalink: /404.html
+eleventyExcludeFromCollections: true
+---
+{#- GitHub Pages serves this for any address that has no page. Every link and
+    asset in the layout is root-relative, so it works at any depth. -#}
+{%- extends "layouts/base.njk" -%}
+{%- set pageTitle = "Not on file · " + site.title -%}
+{%- set bodyDoc = "WR-404" -%}
+{%- set barcode = "WR404NOTONFILE" -%}
+
+{%- block fields %}
+        <div class="i-fields">
+          <div><div class="label">Doc. No.</div><div class="val">WR-404</div></div>
+          <div><div class="label">Status</div><div class="val">Not on file</div></div>
+          <div><div class="label">Dept.</div><div class="val">Records</div></div>
+        </div>
+{%- endblock %}
+
+{%- block flow %}
+            <h1 class="i-title" style="font-size:32px">Not on file</h1>
+            <p class="i-lede">There's no document at this address. It may have been moved, renumbered, or never filed in the first place.</p>
+            <p>Try <a href="{{ site.links.entries }}">the register</a>, which lists everything on file, or go back to <a href="{{ site.links.home }}">the index</a>.</p>
+{%- endblock %}

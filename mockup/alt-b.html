@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function Follows — Variant B · Binders</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@400;500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    /* ===== VARIANT B — BINDERS ==========================================
+       Source: spiral-bound service-manual covers (green master cover,
+       a shelf of coloured covers per machine, black covers with script
+       banners and pasted label plates). Each division is its own manual. */
+    .alt-b { --geo: "Jost", "Futura", sans-serif; --script: "Yellowtail", cursive; }
+
+    /* spiral binding: holes punched in the cover + wire coils over the edge */
+    .spiral { position: relative; }
+    .spiral::before {
+      content: "";
+      position: absolute;
+      z-index: 3;
+      top: 14px; bottom: 14px; left: -13px;
+      width: 34px;
+      background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='17'><circle cx='25' cy='8.5' r='3.6' fill='%23171615'/><path d='M25 6.5 C 12 1.5, 1 4, 3 9 S 17 14, 25 10.5' fill='none' stroke='%23111' stroke-width='3.2' stroke-linecap='round'/><path d='M24 6.2 C 13 2.2, 3.5 4.2, 4.5 7.5' fill='none' stroke='%23777' stroke-width='1' stroke-linecap='round'/></svg>") repeat-y 0 0 / 34px 17px;
+      pointer-events: none;
+    }
+
+    .cover {
+      position: relative;
+      border-radius: 3px 8px 8px 3px;
+      box-shadow: 0 2px 0 rgba(255,255,255,.12) inset, 0 22px 40px -16px rgba(0,0,0,.85);
+      color: var(--cover-ink, #142518);
+    }
+    .cover > :not(.grime):not(.decal) { position: relative; z-index: 1; }
+    .cover .grime { border-radius: inherit; }
+
+    /* ---- master cover (green) ---- */
+    .master {
+      --paper: #45a866;
+      --cover-ink: #10241a;
+      max-width: 980px;
+      margin: 0 auto 80px;
+      background: var(--paper);
+      padding: 28px 56px 26px 64px;
+      font-family: var(--geo);
+      text-align: center;
+    }
+    .cover.master > .supp { position: absolute; top: 26px; left: 64px; text-align: left; font-size: 11px; line-height: 1.35; font-weight: 600; }
+    .master h1 { margin: 48px 0 0; font-weight: 600; line-height: 1.12; font-size: 34px; text-transform: uppercase; }
+    .master h1 .brand-xl { display: block; font-weight: 800; font-size: 54px; letter-spacing: .03em; }
+    .master h1 .of { font-size: 22px; text-transform: none; }
+    .master h1 .nums { display: block; font-size: 44px; font-weight: 700; }
+    .master .figs { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; margin: 34px 0 20px; }
+    .master .figs svg { width: 100%; height: auto; overflow: visible; }
+    .master .figs figcaption { font-size: 12px; font-weight: 700; margin-top: 6px; text-align: left; }
+    .master .figs figure { margin: 0; }
+    .master .insig-cluster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: center; justify-items: center; }
+    .master .insig-cluster .insignia { width: 70px; height: 70px; color: var(--cover-ink); }
+    .master .insig-cluster .insignia:hover { transform: rotate(var(--spin, 90deg)); }
+    .master .instr { max-width: 600px; margin: 10px auto 0; font-size: 15px; line-height: 1.45; text-align: left; text-indent: 2em; }
+    .master .instr p { margin: 0; }
+    .master .company { margin: 18px auto 0; font-size: 13px; letter-spacing: .08em; font-weight: 600; text-transform: uppercase; border-top: 1.5px solid currentColor; display: inline-block; padding-top: 6px; }
+    .master .insert { margin-top: 28px; font-size: 11px; font-weight: 600; }
+    .master .tm { position: absolute; left: 64px; bottom: 50px; font-size: 9px; }
+
+    /* ---- the shelf ---- */
+    .shelf-head {
+      max-width: 1100px; margin: 0 auto 22px;
+      display: flex; justify-content: space-between; align-items: end;
+      color: #ece6d6; border-bottom: 2px solid #ece6d6; padding-bottom: 8px;
+    }
+    .shelf-head h2 { margin: 0; font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 28px; text-transform: uppercase; }
+    .shelf-head .label { color: #a9a49a; }
+    .shelf {
+      max-width: 1100px; margin: 0 auto 80px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 52px;
+      padding-left: 14px;
+    }
+    .vol {
+      display: block;
+      text-decoration: none;
+      transition: transform .25s cubic-bezier(.2, 1.3, .4, 1);
+    }
+    .vol:hover { transform: translateY(-8px) rotate(-.8deg); }
+    .vol:hover .insignia { transform: rotate(var(--spin, 90deg)); }
+    .vol .cover { aspect-ratio: 3 / 4; padding: 20px 20px 16px 30px; display: flex; flex-direction: column; font-family: var(--geo); }
+
+    /* light covers: "Operating instructions for the ___" */
+    .vol.light .cover { --paper: color-mix(in srgb, var(--accent) 78%, #f4e9cc); background: var(--paper); color: #1b1712; text-align: center; }
+    .vol.light .oi { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .vol.light .code { font-weight: 800; font-size: 88px; line-height: .95; margin: 6px 0 4px; letter-spacing: .01em; }
+    .vol.light .name { font-size: 18px; font-weight: 700; text-transform: uppercase; line-height: 1.15; }
+    .vol.light .badge-row { margin-top: auto; display: flex; align-items: end; justify-content: space-between; gap: 12px; }
+    .vol .roundel { width: 78px; height: 78px; border-radius: 50%; border: 3px solid currentColor; display: grid; place-items: center; flex: none; background: color-mix(in srgb, #fff 18%, transparent); }
+    .vol .roundel .insignia { width: 52px; height: 52px; }
+    .vol .small { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; text-align: right; line-height: 1.4; }
+
+    /* pasted label plate */
+    .plate-label {
+      background: #f2dc7a;
+      color: #1d1a12;
+      border: 1px solid rgba(0,0,0,.35);
+      padding: 6px 10px 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.35;
+      text-transform: uppercase;
+      box-shadow: 1px 2px 0 rgba(0,0,0,.25);
+      transform: rotate(var(--tilt, -1deg));
+    }
+    .plate-label b { display: block; font-family: var(--geo); font-weight: 800; font-size: 20px; line-height: 1.1; letter-spacing: .02em; margin: 2px 0; }
+
+    /* dark covers: script banners on black */
+    .vol.dark .cover { --paper: #1f1d1d; background: var(--paper); color: #e9e1cd; text-align: center; padding-top: 34px; }
+    .banner {
+      font-family: var(--script);
+      color: #f3e6c8;
+      font-size: 44px;
+      line-height: 1;
+      background: #b8212b;
+      margin: 0 -20px 0 -30px;
+      padding: 6px 0 10px;
+      box-shadow: 0 -2px 0 rgba(0,0,0,.4) inset;
+    }
+    .gold-strip { background: #b99b4f; color: #1d1a12; font-weight: 700; font-size: 10px; line-height: 1.3; letter-spacing: .06em; text-transform: uppercase; margin: 0 -20px 0 -30px; padding: 5px 24px 5px 34px; }
+    .vol.dark .plate-label { margin: auto auto 18px; width: 70%; }
+
+    /* index cover */
+    .vol.index .cover { --paper: #ece6d6; background: var(--paper); color: var(--ink); align-items: center; justify-content: center; gap: 22px; }
+    .vol.index .ffmark { width: 62%; }
+
+    .insert-sheet { max-width: 1100px; margin: 0 auto; padding: 28px 36px 32px; }
+    .insert-sheet h3 { margin: 0 0 12px; font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 22px; text-transform: uppercase; }
+
+    @media (max-width: 960px) { .shelf { grid-template-columns: 1fr 1fr; } .master { padding: 24px 24px 24px 40px; } .master .figs { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .shelf { grid-template-columns: 1fr; } .master h1 .brand-xl { font-size: 36px; } }
+  </style>
+</head>
+<body data-division="hq" class="alt-b">
+
+<nav class="variant-bar" aria-label="Mockup variants">
+  <span>Mockup</span>
+  <a href="index.html">Main</a>
+  <a href="alt-a.html">A · Shop manual</a>
+  <a href="alt-b.html" aria-current="page">B · Binders</a>
+  <a href="alt-c.html">C · Service '84</a>
+</nav>
+
+<!-- ================= MASTER COVER ================= -->
+<header class="cover master spiral">
+  <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+  <div class="decal" data-decal="ring"  style="--t:.35; --max:.7; top:180px; right:30px; width:170px;"></div>
+  <div class="decal" data-decal="thumb" style="--t:.5; --max:.55; bottom:90px; right:120px; width:80px;"></div>
+
+  <div class="supp">Supplement to<br>Form FF-000<br>Divisions 01 to 05<br>(1226)</div>
+
+  <h1 class="worn">
+    Operator's Manual
+    <span class="brand-xl">FUNCTION FOLLOWS</span>
+    Divisions <span class="of">of</span> Classes
+    <span class="nums">01 through 05</span>
+  </h1>
+
+  <div class="figs">
+    <figure>
+      <svg viewBox="20 70 560 240" aria-hidden="true" class="worn">
+        <path d="M40,108 C90,96 150,96 190,98 L228,100 L228,88 L548,88 Q560,88 560,100 L560,128 Q520,140 495,170 Q480,200 500,250 L548,268 L556,292 L176,292 L184,268 L232,250 Q252,200 237,170 Q225,148 190,140 C140,132 90,122 40,108 Z" fill="color-mix(in srgb, #10241a 12%, transparent)" stroke="#10241a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M228,100 L560,100 M260,120 L540,120" stroke="#10241a" stroke-width="1.5"/>
+        <path d="M150,300 L590,300" stroke="#10241a" stroke-width="4"/>
+      </svg>
+      <figcaption>Fig. 1. Anvil, Division 02 apparatus</figcaption>
+    </figure>
+    <figure>
+      <div class="insig-cluster">
+        <span class="insignia" data-insignia="rmd"></span>
+        <span class="insignia" data-insignia="amr"></span>
+        <span class="insignia" data-insignia="sfd"></span>
+        <span class="insignia" data-insignia="tnr"></span>
+        <span class="insignia" data-insignia="rcd"></span>
+        <span class="insignia" data-insignia="hq"></span>
+      </div>
+      <figcaption>Fig. 2. Division insignia, assorted</figcaption>
+    </figure>
+  </div>
+
+  <div class="instr">
+    <p>The instructions contained in the front section of this binder (documents 1 to 17) generally apply to all Divisions. Specific instructions which apply only to a single Division appear in its own manual, filed below. Divisions marked DORMANT are retained for reference and may be reactivated without notice. For detailed instructions concerning operation, threading, and choice of hobby, see the individual manuals supplied with each Division.</p>
+  </div>
+  <div class="company">The Function Follows Operating Company</div>
+  <div class="insert">Insert in Form FF-000, General Operator's Manual</div>
+</header>
+
+<!-- ================= THE SHELF ================= -->
+<div class="shelf-head">
+  <h2>Division Library</h2>
+  <span class="label">06 binders on file · hover to lift</span>
+</div>
+
+<div class="shelf">
+
+  <a class="vol light" href="#" data-division="rmd">
+    <div class="cover spiral">
+      <div class="grime" aria-hidden="true"></div>
+      <div class="oi">Operating instructions for the</div>
+      <div class="code worn">RMD</div>
+      <div class="name">Reconstructive<br>Maintenance Division</div>
+      <div class="badge-row">
+        <span class="roundel"><span class="insignia" data-insignia="rmd"></span></span>
+        <div class="small">07 documents<br>Status: Active<br>Since 2026</div>
+      </div>
+    </div>
+  </a>
+
+  <a class="vol light" href="#" data-division="amr">
+    <div class="cover spiral">
+      <div class="grime" aria-hidden="true"></div>
+      <div class="decal" data-decal="oil" style="--t:.3; --max:.8; bottom:40px; left:10px; width:200px;"></div>
+      <div class="oi">Operating instructions for the</div>
+      <div class="code worn">AMR</div>
+      <div class="name">Applied Matter<br>Research</div>
+      <div class="badge-row">
+        <span class="roundel"><span class="insignia" data-insignia="amr"></span></span>
+        <div class="small">04 documents<br>Status: Active<br>Latest SR-0004</div>
+      </div>
+    </div>
+  </a>
+
+  <a class="vol dark" href="#" data-division="sfd">
+    <div class="cover spiral">
+      <div class="grime" aria-hidden="true"></div>
+      <div class="banner">Folklore</div>
+      <div class="gold-strip">The Synthetic Folklore Division · Bureau of Records</div>
+      <div class="banner">Bulletins</div>
+      <div class="plate-label" style="--tilt:1.5deg">Synthetic folklore<b>SFD · PB</b>Dormant · 01 document</div>
+    </div>
+  </a>
+
+  <a class="vol light" href="#" data-division="tnr">
+    <div class="cover spiral">
+      <div class="grime" aria-hidden="true"></div>
+      <div class="oi">Operating instructions for the</div>
+      <div class="code worn">TNR</div>
+      <div class="name">Tactile Novelty<br>Research</div>
+      <div class="badge-row">
+        <span class="roundel"><span class="insignia" data-insignia="tnr"></span></span>
+        <div class="small">03 documents<br>Status: Reactivated<br>Batch 3 in progress</div>
+      </div>
+    </div>
+  </a>
+
+  <a class="vol light" href="#" data-division="rcd">
+    <div class="cover spiral">
+      <div class="grime" aria-hidden="true"></div>
+      <div class="oi">Operating instructions for the</div>
+      <div class="code worn">RCD</div>
+      <div class="name">Residual Calibration<br>Division</div>
+      <div class="badge-row">
+        <span class="roundel"><span class="insignia" data-insignia="rcd"></span></span>
+        <div class="small">02 documents<br>Status: Active<br>Readings may drift</div>
+      </div>
+    </div>
+  </a>
+
+  <a class="vol index" href="#recent" data-division="hq">
+    <div class="cover spiral">
+      <div class="grime" aria-hidden="true"></div>
+      <svg class="ffmark worn" viewBox="0 0 180 150" aria-label="Function Follows double-F mark">
+        <path d="M0 0H96V24H28V48H76V72H28V124H0Z" fill="#c42a1c"/>
+        <path d="M58 26H154V50H86V74H134V98H86V150H58Z" fill="none" stroke="#c42a1c" stroke-width="5" stroke-linejoin="miter"/>
+      </svg>
+      <div class="plate-label" style="--tilt:-1.5deg">General index<b>FF-000-OM</b>17 documents · Rev. A</div>
+    </div>
+  </a>
+</div>
+
+<!-- ================= INSERT SHEET: recent ================= -->
+<div class="sheet insert-sheet" id="recent">
+  <div class="grime" aria-hidden="true"></div>
+  <h3>Recently filed</h3>
+  <table class="doc-index">
+    <thead><tr><th>Doc. No.</th><th>Title</th><th>Type</th><th>Div.</th><th>Issued</th></tr></thead>
+    <tbody>
+      <tr class="doc" data-division="amr"><td class="docno">AMR-SR-0004</td><td class="title"><a href="report.html">Restoration of a Mid-Century London-Pattern Anvil</a></td><td class="type">Service Report</td><td><span class="div-chip">AMR</span></td><td class="date">2026.12.03</td></tr>
+      <tr class="doc" data-division="rcd"><td class="docno">RCD-TN-0002</td><td class="title"><a href="#">On Keeping Tools You No Longer Use</a></td><td class="type">Technical Note</td><td><span class="div-chip">RCD</span></td><td class="date">2026.11.18</td></tr>
+      <tr class="doc" data-division="rmd"><td class="docno">RMD-SR-0007</td><td class="title"><a href="#">Bench Grinder: Bearing Replacement &amp; Rewire</a></td><td class="type">Service Report</td><td><span class="div-chip">RMD</span></td><td class="date">2026.10.30</td></tr>
+      <tr class="doc" data-division="tnr"><td class="docno">TNR-FR-0003</td><td class="title"><a href="#">Felted Desk Creatures, Production Batch 3</a></td><td class="type">Field Report</td><td><span class="div-chip">TNR</span></td><td class="date">2026.09.22</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<aside class="condition" aria-label="Surface condition control">
+  <header><span>SURFACE COND.</span><span id="cond-val">0.45</span></header>
+  <div class="knob-wrap"></div>
+  <div class="state"><b id="cond-word">FIELD WORN</b><span>EFF <span id="cond-eff">0.45</span></span></div>
+</aside>
+
+<script src="assets/toys.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{#- The paper every page is printed on. Pages extend this and fill the blocks:
+      fields    the header box under the nav (Doc. No., Date …)
+      flow      the content paper.js deals onto sheets
+      foot      the footer's left-hand labels
+      extras    anything after the pile
+      scripts   page scripts, after paper.js
+    Variables a page can set before its blocks:
+      pageTitle, bodyDivision (default "hq"), bodyDoc, grime, cols, current
+      (which nav item is this page), ear (false on the index), flowTag (article | div), barcode -#}
+{%- set L = site.links -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ pageTitle or site.title }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="icon" href="/assets/wr.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ L.rss }}">
+  <link rel="stylesheet" href="/assets/site.css">
+  <link rel="stylesheet" href="/assets/indie.css">
+  <script src="/assets/vt.js"></script>
+  <noscript><style>.i-verdict .v-stamp { opacity: .86 !important; }</style></noscript>
+</head>
+<body class="indie{% if bodyClass %} {{ bodyClass }}{% endif %}" data-division="{{ bodyDivision or 'hq' }}"{% if bodyDoc %} data-doc="{{ bodyDoc }}"{% endif %} data-home="{{ L.home }}"
+  {%- if grime %} data-grime="{{ grime }}"{% endif %}{% if cols == 2 %} data-cols="2"{% endif %}>
+
+<main class="pile-wrap">
+  <div class="pile unpaged">
+    <section class="sheet">
+      <div class="sheet-inner">
+        <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+{%- if ear !== false %}
+        <button class="ear" type="button" aria-label="Back to the index"><span class="hot"></span><span class="flap"></span><span class="tag">◂ back to the index</span></button>
+{%- endif %}
+
+        <header class="i-head">
+          <a class="brand" href="{{ L.home }}" aria-label="Worth Repairing, home">
+            <span class="brand-mark"></span>worth repairing
+          </a>
+          <nav aria-label="Primary">
+            <a href="{{ L.entries }}"{% if current == "entries" %} aria-current="page"{% endif %}>entries</a>
+            <a href="{{ L.about }}">about</a>
+          </nav>
+        </header>
+{%- block fields %}{% endblock %}
+
+        <div class="grid-paper">
+          <{{ flowTag or "article" }} class="flow{% if flowClass %} {{ flowClass }}{% endif %}">
+{% block flow %}{% endblock %}
+          </{{ flowTag or "article" }}>
+        </div>
+
+        <footer class="sheet-foot">
+          <div>
+{%- block foot %}
+            <p class="label"><b>Form WR-001</b> · Rev. 12/26 · <a href="{{ L.rss }}">RSS</a></p>
+            <p class="label">Submit all feedback to <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+{%- endblock %}
+          </div>
+          <span></span>
+          <span class="barcode" data-barcode="{{ barcode or 'WORTHREPAIRING' }}"></span>
+          <span class="pg"{% if pgText %} data-reg="pg">{{ pgText }}{% else %} data-f="pg">1/1{% endif %}</span>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabs" aria-label="Divisions">
+  {%- for d in divisions %}
+    <a class="tab" href="{{ L.division }}{{ d.code }}/" data-division="{{ d.code }}" title="{{ d.name }}"{% if d.code == bodyDivision %} aria-current="true"{% endif %}><span class="insignia" data-insignia="{{ d.code }}"></span><span>{{ d.code | upper }}</span></a>
+  {%- endfor %}
+  </nav>
+</main>
+{%- block extras %}{% endblock %}
+
+
+<script src="/assets/paper.js" data-toys="/assets/toys.js"></script>
+<script src="/assets/transit.js"></script>
+<script src="/assets/desk.js"></script>
+{%- block scripts %}{% endblock %}
+</body>
+</html>

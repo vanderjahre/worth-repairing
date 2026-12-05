@@ -1,0 +1,23 @@
+[
+  { "code": "rmd", "name": "Reconstructive Maintenance Division", "short": "Reconstructive Maintenance",
+    "what": "fixing tired things", "status": "Active", "status_index": "active", "est": "2026",
+    "mandate": "Repair, upkeep, and the return of tired equipment to serviceable condition.",
+    "note": "everything breaks eventually", "doodle": "gear" },
+  { "code": "amr", "name": "Applied Matter Research", "short": "Applied Matter Research",
+    "what": "hitting hot metal", "status": "Active", "status_index": "active", "est": "2026",
+    "mandate": "Heat, hammer, and the deliberate rearrangement of metal.",
+    "note": "burn ointment: top drawer", "doodle": "anvil" },
+  { "code": "sfd", "name": "Synthetic Folklore Division", "short": "Synthetic Folklore",
+    "what": "propaganda from places that don't exist", "status": "Dormant", "status_index": "dormant",
+    "status_mark": "back in spring?", "est": "2026",
+    "mandate": "Official communiqués from places that do not exist. The Bureau thanks you for your continued belief.",
+    "note": "back in spring?", "doodle": "star" },
+  { "code": "tnr", "name": "Tactile Novelty Research", "short": "Tactile Novelty Research",
+    "what": "small crafts, mostly felt", "status": "Reactivated", "status_index": "active again", "est": "2025",
+    "mandate": "Small objects, made by hand, for reasons still under investigation.",
+    "note": "too many felt mice", "doodle": "spiral" },
+  { "code": "rcd", "name": "Residual Calibration Division", "short": "Residual Calibration",
+    "what": "essays, thinking out loud", "status": "Active", "status_index": "active", "est": "2026",
+    "mandate": "Periodic recalibration of the operator. Readings may drift.",
+    "note": "read these slowly", "doodle": "cube" }
+]

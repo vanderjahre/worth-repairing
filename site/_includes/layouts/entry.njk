@@ -1,0 +1,69 @@
+{#- One entry, on paper. paper.js deals the flow onto sheets in the browser. -#}
+{%- extends "layouts/base.njk" -%}
+{%- set info = collections.entries | entryInfo(page.url) -%}
+{%- set DIV = division | upper -%}
+{%- set parts = content | splitNotes -%}
+{%- set files = attachments | attachments(page.inputPath) -%}
+{%- set pageTitle = title + " · " + site.title -%}
+{%- set bodyClass = "i-doc" -%}
+{%- set bodyDivision = division -%}
+{%- set bodyDoc = info.doc -%}
+{%- set V = verdict | verdict -%}
+
+{%- block fields %}
+        <div class="i-fields">
+          <div><div class="label">Doc. No.</div><div class="val">{{ info.doc }}</div></div>
+          <div><div class="label">Date</div><div class="val">{{ page.date | ymd }}</div></div>
+          <div><div class="label">By</div><div class="val">{{ site.author }}</div></div>
+          <a class="i-div" href="{{ site.links.division }}{{ division }}/" data-division="{{ division }}" aria-label="Division index: {{ DIV }}"><span><span class="label">Division</span><b>{{ DIV }}</b></span><span class="insignia" data-insignia="{{ division }}"></span></a>
+        </div>
+{%- endblock %}
+
+{%- block flow %}
+            <h1 class="i-title"{% if title_size %} style="font-size:{{ title_size }}px"{% endif %}>{{ title }}</h1>
+            <p class="i-meta">{{ kind }} · <b>{{ page.date | ymd }}</b>{% if took %} · {{ took }}{% endif %}</p>
+
+{{ parts[0] | safe }}
+{%- if files.length %}
+            <aside class="i-attach" aria-label="Attachments">
+              <div class="head"><b>Attachments</b><span>{{ files.length }} enclosed</span></div>
+              <ul>
+              {%- for a in files %}
+                <li><span class="ix">{{ a.ix }}</span><span><a href="{{ a.file }}" download>{{ a.file }}</a><span class="what">{{ a.what }}</span></span><span class="sz">{{ a.type }}{% if a.size %} · {{ a.size }}{% endif %}</span></li>
+              {%- endfor %}
+              </ul>
+            </aside>
+{%- endif %}
+
+            <div class="i-endmatter">
+{{ parts[1] | safe }}
+            <div class="i-close{% if V %} has-verdict{% endif %}">
+            {%- if V %}
+            <div class="i-verdict" data-v="{{ V.key }}">
+              <span class="label">Verdict</span>
+              <span class="v-stamp" data-v="{{ V.key }}" role="img" aria-label="Verdict: {{ V.word }}"><span class="big">{{ V.stamp[0] }}<br>{{ V.stamp[1] }}</span><span class="small">{{ page.date | ymd }} · {{ site.author }}</span></span>
+            </div>
+            {%- endif %}
+            <nav class="i-route i-route5" aria-label="More entries">
+            {%- macro box(card, label, cls) %}
+              {%- if card %}
+              <a class="{{ cls }}" href="{{ card.url }}"{% if card.demo %} data-demo{% endif %}><span class="label">{{ label | safe }}</span></a>
+              {%- else %}
+              <a class="{{ cls }} none" aria-disabled="true"><span class="label">{{ label | safe }}</span></a>
+              {%- endif %}
+            {%- endmacro %}
+            {{- box(info.first, "« First", "go-first") }}
+            {{- box(info.prev, "‹ Previous", "go-prev") }}
+              <a class="go-rand{% if not info.others.length %} none{% endif %}" data-random='{{ info.others | dump | safe }}' aria-label="A random entry"><span class="swirl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.4 12.2c.3-.9-.6-1.6-1.4-1.3-1.2.4-1.2 2.1-.2 2.8 1.6 1.1 3.8-.1 4-2 .3-2.6-2.4-4.4-4.8-3.8-3.2.8-4.4 4.6-2.8 7.3 1.9 3.2 6.4 3.9 9.3 1.7 3.4-2.6 3.6-7.8.8-10.9"/></svg></span><span class="label">Random</span></a>
+            {{- box(info.next, "Next ›", "go-next") }}
+            {{- box(info.latest, "Latest »", "go-latest") }}
+              <a class="all" href="{{ site.links.entries }}">all entries</a>
+            </nav>
+            </div>
+            </div>
+{%- endblock %}
+
+{%- block scripts %}
+<script src="/assets/media.js"></script>
+<script src="/assets/route.js"></script>
+{%- endblock %}

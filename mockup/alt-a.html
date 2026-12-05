@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function Follows — Variant A · Shop Manual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    /* ===== VARIANT A — SHOP MANUAL ======================================
+       Source: 1940s shop manual title page + section index, IH interior
+       pages. One brown-black ink on yellowed stock, an open book on a
+       blue cloth cover. Colour only appears as a highlighter, by hand. */
+    .alt-a {
+      --paper: #f1dfb6;
+      --paper-2: #e7d2a2;
+      --paper-3: #d8bf8b;
+      --ink: #2b2219;
+      --ink-soft: #5f5141;
+      --serif: "Libre Baskerville", Georgia, serif;
+      --geo: "Jost", "Futura", sans-serif;
+      --cond: "Archivo", "Arial Narrow", sans-serif;
+    }
+
+    .book { position: relative; max-width: 1100px; margin: 0 auto 72px; isolation: isolate; }
+    .book::before {           /* blue cloth cover peeking out on the left */
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -16px; bottom: -20px; left: -64px; right: 35%;
+      border-radius: 8px 0 0 8px;
+      background:
+        url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .65 0 0 0 0 .85 1.1 0 0 0 -.5'/></filter><rect width='100%' height='100%' filter='url(%23c)'/></svg>"),
+        linear-gradient(90deg, #1b3150 0%, #2e4e7a 45%, #22406a 100%);
+      box-shadow: 0 20px 40px -14px rgba(0,0,0,.8);
+    }
+    .page {
+      border-radius: 0 28px 10px 0;
+      padding: 28px 48px 24px 56px;
+      box-shadow: inset 22px 0 26px -18px rgba(70, 45, 10, .45), 0 24px 50px -18px rgba(0,0,0,.75);
+      overflow: hidden;
+      font-family: var(--serif);
+      color: var(--ink);
+    }
+    .page .grime { border-radius: inherit; }
+
+    /* running head */
+    .run-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--geo);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .02em;
+      padding: 40px 0 6px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .run-head .r { text-transform: uppercase; }
+
+    /* ---- title page ---- */
+    .title-grid { display: grid; grid-template-columns: 1fr 430px; }
+    .title-col { padding: 64px 40px 32px 8px; text-align: center; }
+    .big-title {
+      font-family: var(--geo);
+      font-weight: 700;
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: .01em;
+      margin: 0;
+      text-transform: uppercase;
+    }
+    .big-title .and { text-transform: none; }
+    .bullet { width: 11px; height: 11px; border-radius: 50%; background: var(--ink); margin: 28px auto; }
+    .spaced { font-family: var(--geo); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; font-size: 15px; }
+    .foreword { max-width: 33em; margin: 14px auto 0; text-align: justify; hyphens: auto; font-size: 14.5px; line-height: 1.85; }
+    .foreword p { margin: 0 0 12px; text-indent: 1.6em; }
+    .imprint { margin-top: 8px; font-family: var(--geo); }
+    .imprint .co { font-weight: 700; letter-spacing: .14em; font-size: 17px; text-transform: uppercase; }
+    .imprint .sub { font-size: 14px; letter-spacing: .06em; margin-top: 4px; }
+
+    /* section index */
+    .sec-index { border-left: 2px solid var(--ink); font-family: var(--cond); font-stretch: 72%; }
+    .sec-index h2 {
+      margin: 0;
+      text-align: center;
+      font-family: var(--geo);
+      font-weight: 700;
+      font-size: 21px;
+      letter-spacing: .1em;
+      padding: 22px 0 14px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .sec-index .cols, .sec-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 92px;
+    }
+    .sec-index .cols { border-bottom: 2px solid var(--ink); font-weight: 700; font-size: 17px; text-align: center; }
+    .sec-index .cols > div { padding: 8px 4px; }
+    .sec-index .cols > div + div, .sec-row > * + * { border-left: 2px solid var(--ink); }
+    .sec-row { border-bottom: 2px solid var(--ink); text-decoration: none; color: inherit; }
+    .sec-row .num {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      font-weight: 700; font-size: 40px; line-height: 1;
+    }
+    .sec-row .num .insignia { width: 22px; height: 22px; }
+    .sec-row:hover .num .insignia { transform: rotate(var(--spin, 90deg)); }
+    .sec-row .names, .sec-row .docs { padding: 10px 10px; font-weight: 600; font-size: 17px; line-height: 1.5; text-transform: uppercase; letter-spacing: .02em; }
+    .sec-row .docs { text-align: center; }
+    .sec-row .names small, .sec-row .docs small { display: block; font-weight: 500; font-size: 14px; color: var(--ink-soft); letter-spacing: .03em; }
+    .sec-row .names .hl {
+      /* a highlighter pass, in the division's colour */
+      background: linear-gradient(transparent 22%, color-mix(in srgb, var(--accent) 55%, transparent) 22% 88%, transparent 88%) no-repeat 0 0 / 0% 100%;
+      transition: background-size .35s cubic-bezier(.3, .8, .3, 1);
+      mix-blend-mode: multiply;
+      padding: 0 2px;
+    }
+    .sec-row:hover .names .hl { background-size: 100% 100%; }
+    .sec-row .dormant { font-style: normal; font-size: 12px; border: 1.5px solid currentColor; padding: 0 4px; margin-left: 6px; vertical-align: 2px; }
+
+    .memo { margin: 28px 18px 24px; border: 2px solid var(--ink); }
+    .memo-h { font-family: var(--geo); font-weight: 700; font-size: 14px; letter-spacing: .1em; text-align: center; padding: 6px; border-bottom: 2px solid var(--ink); }
+    .memo-lines span { display: block; height: 30px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent); padding: 8px 10px 0; font-family: var(--font-mono); font-stretch: 100%; font-size: 12px; color: #2a3f73; transform: rotate(-.4deg); }
+    .memo-lines span:last-child { border-bottom: 0; }
+    .page-foot {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      font-family: var(--geo);
+      font-size: 12px;
+      border-top: 2px solid var(--ink);
+      padding-top: 8px;
+      margin-top: 0;
+    }
+    .page-foot :last-child { text-align: right; }
+
+    /* ---- interior page ---- */
+    .cols-2 { columns: 2; column-gap: 36px; column-rule: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); font-size: 14px; line-height: 1.75; text-align: justify; hyphens: auto; padding-top: 18px; }
+    .cols-2 p { margin: 0 0 12px; }
+    .ri { font-family: var(--cond); font-stretch: 80%; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; font-size: 15px; }
+    .cols-2 .note { font-size: 12.5px; line-height: 1.6; padding-left: 1.2em; }
+    .cols-2 ol { margin: 0 0 12px; padding-left: 1.6em; }
+    .cols-2 ol li { margin-bottom: 4px; }
+    .fig-title { text-align: center; font-family: var(--geo); font-weight: 700; font-size: 26px; letter-spacing: .04em; text-transform: uppercase; margin: 22px 0 6px; column-span: all; }
+    .fig-wrap { column-span: all; margin: 0 auto 14px; max-width: 760px; }
+    .fig-wrap .diagram { width: 100%; height: auto; overflow: visible; }
+    .fig-cap { font-family: var(--cond); font-stretch: 85%; font-weight: 700; font-size: 13px; text-align: left; margin: 2px 0 8px; }
+    .legend { columns: 4; font-family: var(--cond); font-stretch: 85%; font-size: 13px; list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid var(--ink); padding-top: 6px; }
+    .legend li { cursor: default; padding: 1px 4px; }
+    .legend li.on { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+    .alt-a .diagram .co circle { fill: var(--paper); }
+    .folio { display: flex; justify-content: space-between; font-family: var(--geo); font-weight: 700; font-size: 15px; padding-top: 16px; }
+
+    @media (max-width: 900px) {
+      .title-grid { grid-template-columns: 1fr; }
+      .sec-index { border-left: 0; border-top: 2px solid var(--ink); }
+      .cols-2 { columns: 1; }
+      .legend { columns: 2; }
+      .page { padding: 16px 20px; border-radius: 0 18px 6px 0; }
+      .book::before { left: -14px; }
+    }
+  </style>
+</head>
+<body data-division="hq" class="alt-a">
+
+<nav class="variant-bar" aria-label="Mockup variants">
+  <span>Mockup</span>
+  <a href="index.html">Main</a>
+  <a href="alt-a.html" aria-current="page">A · Shop manual</a>
+  <a href="alt-b.html">B · Binders</a>
+  <a href="alt-c.html">C · Service '84</a>
+</nav>
+
+<!-- ============ PAGE 0-1 : title page + section index =============== -->
+<div class="book">
+  <div class="sheet page">
+    <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+    <div class="decal" data-decal="ring"  style="--t:.3; --max:.7; top:60px; right:40px; width:170px;"></div>
+    <div class="decal" data-decal="thumb" style="--t:.45; --max:.6; bottom:120px; left:30px; width:90px;"></div>
+    <div class="decal" data-decal="smear" style="--t:.6; --max:.6; top:52%; left:30%; width:240px;"></div>
+
+    <div class="run-head"><span>Function Follows</span><span class="r">Operator's Manual · Vol. 01</span></div>
+
+    <div class="title-grid">
+      <div class="title-col">
+        <h1 class="big-title worn">Function Follows<br>Operator's Manual<br>2026 <span class="and">and</span> Later<br>Seasons</h1>
+        <div class="bullet"></div>
+        <div class="spaced">Foreword</div>
+        <div class="foreword">
+          <p>The information in this Operator's Manual covers a brief description of construction, and thorough data on the operation, care, and overhaul of the various projects of a single operator, filed by Division.</p>
+          <p>This Manual should be kept in a place handy for quick reference. Divisions open and close with the seasons; some are loud for a year and then go quiet. Properly used, you will be able to follow along without building any reputation whatsoever.</p>
+          <p>A "Service News Reference" space has been provided at the end of each document so that you may note any additional information received after publication. Corrections are issued as revisions, never silently.</p>
+        </div>
+        <div class="bullet"></div>
+        <div class="imprint">
+          <div class="co">Function Follows Operating Division</div>
+          <div class="sub">One Operator · Several Divisions</div>
+          <div class="sub">THE WORKSHOP · EST. 2026</div>
+        </div>
+      </div>
+
+      <nav class="sec-index" aria-label="Section index">
+        <h2>SECTION INDEX</h2>
+        <div class="cols"><div>SECTION</div><div>NAME</div><div>DOC.</div></div>
+
+        <a class="sec-row" href="#" data-division="hq">
+          <div class="num">0</div>
+          <div class="names"><span class="hl">General Information</span><small>Operator Specifications</small></div>
+          <div class="docs">0-1<small>0-2</small></div>
+        </a>
+        <a class="sec-row" href="#" data-division="rmd">
+          <div class="num">1<span class="insignia" data-insignia="rmd"></span></div>
+          <div class="names"><span class="hl">Reconstructive Maintenance</span><small>Bench grinder, bearings</small></div>
+          <div class="docs">RMD<small>SR-0007</small></div>
+        </a>
+        <a class="sec-row" href="#p2" data-division="amr">
+          <div class="num">2<span class="insignia" data-insignia="amr"></span></div>
+          <div class="names"><span class="hl">Applied Matter Research</span><small>Anvil restoration</small><small>Forge scale &amp; its colours</small></div>
+          <div class="docs">AMR<small>SR-0004</small><small>TN-0003</small></div>
+        </a>
+        <a class="sec-row" href="#" data-division="sfd">
+          <div class="num">3<span class="insignia" data-insignia="sfd"></span></div>
+          <div class="names"><span class="hl">Synthetic Folklore</span><i class="dormant">DORMANT</i><small>Bulletin No. 1</small></div>
+          <div class="docs">SFD<small>PB-0001</small></div>
+        </a>
+        <a class="sec-row" href="#" data-division="tnr">
+          <div class="num">4<span class="insignia" data-insignia="tnr"></span></div>
+          <div class="names"><span class="hl">Tactile Novelty Research</span><small>Felted desk creatures</small></div>
+          <div class="docs">TNR<small>FR-0003</small></div>
+        </a>
+        <a class="sec-row" href="#" data-division="rcd">
+          <div class="num">5<span class="insignia" data-insignia="rcd"></span></div>
+          <div class="names"><span class="hl">Residual Calibration</span><small>On keeping tools</small></div>
+          <div class="docs">RCD<small>TN-0002</small></div>
+        </a>
+
+        <div class="memo">
+          <div class="memo-h">SERVICE NEWS REFERENCE</div>
+          <div class="memo-lines"><span>2026.12 — AMR-SR-0004 issued.</span><span>2026.11 — SFD placed dormant.</span><span></span><span></span><span></span></div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="page-foot"><span>Copyright, 2026 · Function Follows</span><span>Printed on recycled pixels</span><span>0-1</span></div>
+  </div>
+</div>
+
+<!-- ============ PAGE 2-1 : an interior page (report) ================= -->
+<div class="book" id="p2">
+  <div class="sheet page" data-division="amr">
+    <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+    <div class="decal" data-decal="oil"  style="--t:.35; --max:.8; top:44%; right:-30px; width:280px;"></div>
+    <div class="decal" data-decal="ring" style="--t:.6; --max:.6; bottom:40px; left:46%; width:140px;"></div>
+
+    <div class="run-head"><span>Paragraphs 1–3</span><span class="r">Applied Matter Research</span></div>
+
+    <div class="cols-2">
+      <p><span class="ri">1. Receipt and Inspection.</span> The unit arrived under several decades of surface rust and a layer of something that had once been paint. Tapping along the face with a small ball-peen hammer gave a clear ring along most of its length, with a duller zone near the heel. That is usually the first sign of a delaminated face plate, and the main thing to rule out before spending any effort.</p>
+      <p>A ball bearing dropped from 254 mm gave a rebound of about 55 per cent. That's low, but a rusty surface and an unmounted anvil both lose energy, so the number is a starting point, not a verdict.</p>
+      <p class="note"><b>CAUTION:</b> Do not grind the face to remove sway or chips. Material removed from a hardened face does not return. Dress edges only, and only where chipped edges will mark the work.</p>
+      <p><span class="ri">2. Procedure.</span> Proceed as follows, referring to Fig. AMR-4:</p>
+      <ol>
+        <li>Remove loose rust with a cup brush. Keep the brush moving and stay off the face edges (3).</li>
+        <li>Clear the hardy hole (4) with a drift and a lot of patience. Forge scale packs in like concrete.</li>
+        <li>Apply boiled linseed oil while the body is still warm from brushing.</li>
+        <li>Mount on a stand with a rubber pad beneath. Chain it down to kill ring.</li>
+      </ol>
+
+      <h3 class="fig-title">Anvil, General Arrangement</h3>
+      <div class="fig-wrap">
+        <svg class="diagram worn" viewBox="0 0 640 310" role="img" aria-label="Side view of an anvil with seven numbered callouts">
+          <defs><pattern id="hatchA" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="1" stroke-opacity=".4"/></pattern></defs>
+          <path d="M40,108 C90,96 150,96 190,98 L228,100 L228,88 L548,88 Q560,88 560,100 L560,128 Q520,140 495,170 Q480,200 500,250 L548,268 L556,292 L176,292 L184,268 L232,250 Q252,200 237,170 Q225,148 190,140 C140,132 90,122 40,108 Z" fill="url(#hatchA)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M228,100 L560,100" stroke="var(--ink)" stroke-dasharray="6 3"/>
+          <rect x="500" y="88" width="16" height="44" fill="none" stroke="var(--ink)" stroke-dasharray="4 3"/>
+          <rect x="468" y="88" width="7" height="44" fill="none" stroke="var(--ink)" stroke-dasharray="4 3"/>
+          <path class="part" data-part="1" d="M40,108 C90,96 150,96 190,98 L190,140 C140,132 90,122 40,108Z"/>
+          <rect class="part" data-part="2" x="190" y="98" width="38" height="20"/>
+          <rect class="part" data-part="3" x="228" y="88" width="332" height="12"/>
+          <rect class="part" data-part="4" x="500" y="88" width="16" height="44"/>
+          <rect class="part" data-part="5" x="468" y="88" width="7" height="44"/>
+          <path class="part" data-part="6" d="M237,170 Q252,200 232,250 L500,250 Q480,200 495,170Z"/>
+          <path class="part" data-part="7" d="M232,250 L184,268 L176,292 L556,292 L548,268 L500,250Z"/>
+          <g class="co" data-part="1"><line x1="90" y1="108" x2="70" y2="40"/><circle cx="70" cy="40" r="13"/><text x="70" y="40">1</text></g>
+          <g class="co" data-part="2"><line x1="208" y1="100" x2="190" y2="40"/><circle cx="190" cy="40" r="13"/><text x="190" y="40">2</text></g>
+          <g class="co" data-part="3"><line x1="360" y1="88" x2="350" y2="34"/><circle cx="350" cy="34" r="13"/><text x="350" y="34">3</text></g>
+          <g class="co" data-part="4"><line x1="508" y1="96" x2="560" y2="34"/><circle cx="560" cy="34" r="13"/><text x="560" y="34">4</text></g>
+          <g class="co" data-part="5"><line x1="471" y1="96" x2="460" y2="34"/><circle cx="460" cy="34" r="13"/><text x="460" y="34">5</text></g>
+          <g class="co" data-part="6"><line x1="248" y1="205" x2="120" y2="210"/><circle cx="120" cy="210" r="13"/><text x="120" y="210">6</text></g>
+          <g class="co" data-part="7"><line x1="540" y1="280" x2="610" y2="240"/><circle cx="610" cy="240" r="13"/><text x="610" y="240">7</text></g>
+        </svg>
+        <div class="fig-cap">Fig. AMR-4—Side elevation of a London-pattern anvil. Numbered parts are listed below; hover either to locate.</div>
+        <ul class="legend">
+          <li data-part="1">1. Horn</li><li data-part="2">2. Table (step)</li><li data-part="3">3. Face plate</li><li data-part="4">4. Hardy hole</li>
+          <li data-part="5">5. Pritchel hole</li><li data-part="6">6. Waist</li><li data-part="7">7. Feet</li><li>8. Stand (not shown)</li>
+        </ul>
+      </div>
+
+      <p><span class="ri">3. Results.</span> Re-tested from the same height at five points along the face, rebound averaged 72 per cent, best at the centre (76) and weakest at the heel (66). The face is sound. The unit is returned to service and assigned to the forge corner, where it will spend the next several decades being hit.</p>
+      <p class="note"><b>NOTE:</b> A dampened stand changes the sound more than the rebound. If the workshop shares a wall with anyone, this step is not optional.</p>
+      <p><span class="ri">Service News Reference.</span> <i>No revisions issued.</i></p>
+    </div>
+
+    <div class="folio"><span>AMR-SR-0004</span><span>2-1</span></div>
+  </div>
+</div>
+
+<aside class="condition" aria-label="Surface condition control">
+  <header><span>SURFACE COND.</span><span id="cond-val">0.45</span></header>
+  <div class="knob-wrap"></div>
+  <div class="state"><b id="cond-word">FIELD WORN</b><span>EFF <span id="cond-eff">0.45</span></span></div>
+</aside>
+
+<script src="assets/toys.js"></script>
+</body>
+</html>

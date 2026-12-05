@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tag mark options · worth repairing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/wr.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/indie.css">
+  <style>
+    body { background: var(--paper); padding: 40px; font-family: var(--font-type, "Courier Prime"), monospace; }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .opt { display: flex; align-items: flex-end; gap: 40px; padding: 28px 0; border-bottom: 1px dashed #8a8476; }
+    .opt h2 { font-size: 15px; width: 170px; margin: 0; align-self: center; }
+    .opt h2 span { display: block; font-weight: 400; font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+    .brand { font-weight: 700; font-size: 18px; color: var(--ink); }
+    .s34 { width: 34px; height: 34px; } .s80 { width: 80px; height: 80px; } .s180 { width: 180px; height: 180px; }
+    .fav { display: flex; gap: 14px; align-items: flex-end; }
+    .fav img { image-rendering: auto; }
+  </style>
+</head>
+<body class="indie" data-division="hq">
+  <h1>Repair tag: two faces</h1>
+  <p class="label">Hover a tag: it swings and settles. The header uses the 34px size.</p>
+
+  <div class="opt">
+    <h2>A · stamped tick<span>default. Reads as the verdict.</span></h2>
+    <a class="brand" href="#"><span class="brand-mark s34" data-face="check"></span>worth repairing</a>
+    <span class="brand-mark s80" data-face="check"></span>
+    <span class="brand-mark s180" data-face="check"></span>
+  </div>
+  <div class="opt">
+    <h2>B · W.R. monogram<span>after the old double-F.</span></h2>
+    <a class="brand" href="#"><span class="brand-mark s34" data-face="wr"></span>worth repairing</a>
+    <span class="brand-mark s80" data-face="wr"></span>
+    <span class="brand-mark s180" data-face="wr"></span>
+  </div>
+  <div class="opt">
+    <h2>Favicon<span>16, 32 and 64 px</span></h2>
+    <div class="fav"><img src="assets/wr.svg" width="16" height="16" alt=""><img src="assets/wr.svg" width="32" height="32" alt=""><img src="assets/wr.svg" width="64" height="64" alt=""></div>
+  </div>
+
+  <script src="assets/toys.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Function Follows — Variant C · Service '84</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/site.css">
+  <style>
+    /* ===== VARIANT C — SERVICE '84 ======================================
+       Source: an 80s truck service-manual cover (huge wordmark, bold
+       grid bleeding off the page, outlined half-tone numerals, boxed
+       legal note, big corner mark) + a 60s machine-tool manual spread
+       (red bleed edge, boxed header, heavy title, oblique intro). */
+    .alt-c {
+      --paper: #f1ede1;
+      --paper-2: #e6e0cf;
+      --paper-3: #d8d0bb;
+      --ink: #151515;
+      --ink-soft: #4a4843;
+      --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --red: #d23a1c;
+    }
+    .alt-c .sheet { max-width: 1120px; margin: 0 auto 72px; font-family: var(--sans); overflow: hidden; }
+
+    /* ---- cover ---- */
+    .cover-c { display: grid; grid-template-columns: 1fr 360px; grid-template-rows: auto 1fr; min-height: 1060px; }
+    .wordmark {
+      grid-column: 1 / -1;
+      margin: 0;
+      padding: 30px 36px 18px;
+      text-align: right;
+      font-weight: 900;
+      font-stretch: 100%;
+      font-size: clamp(40px, 7.4vw, 98px);
+      line-height: .9;
+      letter-spacing: -.035em;
+      text-transform: uppercase;
+    }
+    .grid-field {
+      position: relative;
+      margin-left: -2px;
+      border-top: 1.5px solid var(--ink);
+      border-right: 1.5px solid var(--ink);
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--ink) 72%, transparent) 1.3px, transparent 1.3px),
+        linear-gradient(90deg, color-mix(in srgb, var(--ink) 72%, transparent) 1.3px, transparent 1.3px);
+      background-size: 46px 46px;
+      background-position: -1px -1px;
+    }
+    .grid-field svg.art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .art .mesh path { stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+
+    .side { padding: 10px 36px 28px 28px; display: flex; flex-direction: column; text-align: right; }
+    .side .kind { font-weight: 800; font-size: 40px; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
+    .side .model { font-weight: 900; font-size: 52px; line-height: 1; margin-top: 46px; letter-spacing: -.02em; }
+    .side .subs { font-weight: 500; font-size: 30px; line-height: 1.05; letter-spacing: -.01em; margin-top: 4px; }
+    .side .subs a { text-decoration: none; }
+    .side .subs a:hover { color: var(--red); }
+    .legal {
+      margin-top: auto;
+      border: 1.5px solid var(--ink);
+      padding: 10px 12px;
+      font-size: 15px;
+      line-height: 1.35;
+      text-align: justify;
+      background: color-mix(in srgb, var(--paper) 85%, transparent);
+    }
+    .corner-mark { width: 200px; margin: 34px 0 0 auto; }
+    .corner-mark svg { width: 100%; height: auto; }
+
+    /* ---- interior spread ---- */
+    .spread { position: relative; padding: 36px 44px 28px 74px; }
+    .spread::before { content: ""; position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 22px; background: var(--red); }
+    .spread-top { display: grid; grid-template-columns: 380px 1fr; gap: 40px; align-items: start; }
+    .howto { border: 1.5px solid var(--ink); display: grid; grid-template-columns: 1fr 150px; }
+    .howto .t { padding: 8px 10px; font-weight: 700; font-size: 14px; line-height: 1.15; border-right: 1.5px solid var(--ink); }
+    .howto .t small { display: block; font-weight: 400; font-size: 12px; }
+    .howto svg { width: 100%; height: 70px; }
+    .spread h2 { margin: 26px 0 0; font-weight: 900; font-size: 46px; line-height: .98; letter-spacing: -.02em; text-transform: uppercase; max-width: 12ch; }
+    .lede { font-style: italic; font-weight: 600; font-size: 18px; line-height: 1.4; max-width: 34ch; margin: 16px 0 0; }
+    .twocol { columns: 2; column-gap: 32px; font-size: 14px; line-height: 1.5; margin-top: 4px; }
+    .twocol p { margin: 0 0 10px; }
+
+    .panels { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 30px; }
+    .panel { text-decoration: none; display: flex; flex-direction: column; gap: 8px; }
+    .panel .ph {
+      aspect-ratio: 4 / 5;
+      border: 1.5px solid var(--ink);
+      display: grid; place-items: center;
+      position: relative;
+      background:
+        radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) 1px, transparent 1.4px) 0 0 / 5px 5px,
+        color-mix(in srgb, var(--accent) 16%, var(--paper));
+    }
+    .panel .ph .insignia { width: 62%; height: auto; aspect-ratio: 1; color: var(--ink); }
+    .panel:hover .ph .insignia { transform: rotate(var(--spin, 90deg)); }
+    .panel .ph .code { position: absolute; left: 6px; top: 4px; font-weight: 900; font-size: 15px; background: var(--paper); padding: 0 4px; border: 1.5px solid var(--ink); }
+    .panel .ph .st { position: absolute; right: 6px; bottom: 4px; font-family: var(--font-mono); font-size: 10px; background: var(--accent); color: var(--on-accent); padding: 1px 4px; }
+    .panel .cap { font-size: 13px; line-height: 1.35; }
+    .panel .cap b { display: block; font-weight: 800; }
+
+    .docs-list { list-style: none; padding: 0; margin: 30px 0 0; border-top: 3px solid var(--ink); }
+    .docs-list li a { display: grid; grid-template-columns: 130px 1fr auto; gap: 12px; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--ink); text-decoration: none; }
+    .docs-list .no { font-family: var(--font-mono); font-weight: 600; font-size: 13px; }
+    .docs-list .ti { font-weight: 700; font-size: 18px; display: flex; gap: 8px; align-items: baseline; }
+    .docs-list .ti::after { content: ""; flex: 1; border-bottom: 2px dotted var(--ink-soft); transform: translateY(-4px); }
+    .docs-list .dt { font-family: var(--font-mono); font-size: 13px; }
+    .docs-list li a:hover { background: var(--accent); color: var(--on-accent); }
+    .folios { display: flex; justify-content: space-between; font-weight: 700; font-size: 14px; margin-top: 26px; }
+
+    @media (max-width: 960px) {
+      .cover-c { grid-template-columns: 1fr; min-height: 0; }
+      .grid-field { height: 640px; }
+      .side { text-align: left; }
+      .corner-mark { margin-left: 0; }
+      .spread-top { grid-template-columns: 1fr; }
+      .panels { grid-template-columns: repeat(2, 1fr); }
+      .twocol { columns: 1; }
+      .spread { padding-left: 44px; }
+    }
+  </style>
+</head>
+<body data-division="hq" class="alt-c">
+
+<nav class="variant-bar" aria-label="Mockup variants">
+  <span>Mockup</span>
+  <a href="index.html">Main</a>
+  <a href="alt-a.html">A · Shop manual</a>
+  <a href="alt-b.html">B · Binders</a>
+  <a href="alt-c.html" aria-current="page">C · Service '84</a>
+</nav>
+
+<!-- ================= COVER ================= -->
+<div class="sheet">
+  <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+  <div class="decal" data-decal="ring"  style="--t:.3; --max:.75; top:300px; right:60px; width:180px;"></div>
+  <div class="decal" data-decal="thumb" style="--t:.45; --max:.6; top:760px; left:46%; width:90px;"></div>
+  <div class="decal" data-decal="oil"   style="--t:.6; --max:.8; bottom:40px; left:30px; width:280px;"></div>
+
+  <div class="cover-c">
+    <h1 class="wordmark worn">Function Follows</h1>
+
+    <div class="grid-field" data-gear-kick>
+      <svg class="art" viewBox="0 0 690 890" preserveAspectRatio="xMinYMin meet" aria-hidden="true">
+        <defs>
+          <pattern id="dotsC" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2" fill="#151515"/></pattern>
+          <clipPath id="lowerC"><rect x="0" y="112" width="690" height="120"/></clipPath>
+        </defs>
+
+        <!-- outlined numerals, lower half screened -->
+        <g transform="translate(24 30) skewX(-12)" font-family="Archivo" font-weight="900" font-size="168" letter-spacing="-6">
+          <text x="10" y="160" fill="var(--paper)" stroke="#151515" stroke-width="5" stroke-linejoin="round" paint-order="stroke">2026</text>
+          <text x="10" y="160" fill="url(#dotsC)" clip-path="url(#lowerC)">2026</text>
+          <line x1="0" y1="112" x2="470" y2="112" stroke="#151515" stroke-width="3"/>
+        </g>
+
+        <!-- meshing gears: turn when you scroll or hover the grid -->
+        <g class="mesh" transform="translate(220 400)"><g data-gear="24" data-m="7" data-dir="1" data-fill="var(--paper)"></g></g>
+        <g class="mesh" transform="translate(360 400)"><g data-gear="16" data-m="7" data-dir="-1" data-phase="11.25" data-fill="var(--paper)"></g></g>
+        <circle cx="220" cy="400" r="9" fill="#151515"/><circle cx="360" cy="400" r="7" fill="#151515"/>
+
+        <!-- anvil line art on its ground line -->
+        <g transform="translate(40 560) scale(1.02)">
+          <path d="M40,108 C90,96 150,96 190,98 L228,100 L228,88 L548,88 Q560,88 560,100 L560,128 Q520,140 495,170 Q480,200 500,250 L548,268 L556,292 L176,292 L184,268 L232,250 Q252,200 237,170 Q225,148 190,140 C140,132 90,122 40,108 Z" fill="var(--paper)" stroke="#151515" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M228,100 L560,100 M250,118 L548,118" stroke="#151515" stroke-width="2"/>
+          <rect x="500" y="88" width="16" height="30" fill="#151515"/>
+          <rect x="140" y="292" width="460" height="14" fill="#151515"/>
+        </g>
+      </svg>
+    </div>
+
+    <aside class="side">
+      <div class="kind">Operator<br>Service<br>Manual</div>
+      <div class="model">FF-000-OM</div>
+      <div class="subs">
+        <a href="#reg">RMD · AMR</a><br>
+        <a href="#reg">SFD · TNR</a><br>
+        <a href="#reg">RCD-2026</a>
+      </div>
+      <div class="legal">This is a Function Follows publication. All references in this publication to hobbies shall be read as Divisions. All references to the Operator's spare time shall be read as Research. All references to the FF logo shall be read as the Double-F mark.</div>
+      <div class="corner-mark">
+        <svg viewBox="0 0 180 150" aria-label="Double-F mark">
+          <path d="M0 0H96V24H28V48H76V72H28V124H0Z" fill="#151515"/>
+          <path d="M58 26H154V50H86V74H134V98H86V150H58Z" fill="none" stroke="#151515" stroke-width="5"/>
+        </svg>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ================= INTERIOR SPREAD ================= -->
+<div class="sheet" id="reg">
+  <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+  <div class="decal" data-decal="smear" style="--t:.4; --max:.7; top:420px; right:10%; width:260px;"></div>
+
+  <div class="spread">
+    <div class="spread-top">
+      <div>
+        <div class="howto">
+          <div class="t">How to read the<br>Division Registry<small>Sheet 2 · Rev. A</small></div>
+          <svg viewBox="0 0 150 70" aria-hidden="true">
+            <rect x="10" y="20" width="34" height="30" fill="none" stroke="#151515" stroke-width="2"/>
+            <path d="M50 35 H96 M88 28 L98 35 L88 42" fill="none" stroke="#151515" stroke-width="2"/>
+            <rect x="104" y="14" width="36" height="42" fill="none" stroke="#151515" stroke-width="2"/>
+            <path d="M110 24h24M110 32h24M110 40h16" stroke="#151515" stroke-width="1.5"/>
+            <text x="58" y="56" font-family="Archivo" font-size="9" font-weight="700">FILE</text>
+          </svg>
+        </div>
+        <h2 class="worn">Repairing, Forging and Inventing</h2>
+        <p class="lede">Repairing, forging, inventing, and all other cuts requiring longitudinal effort are made from the five-station Division turret.</p>
+      </div>
+      <div class="twocol">
+        <p>Each project is filed under exactly one Division. The Division sets the document's livery, its numbering, and how dirty the paper gets. The prose stays the same throughout; only the source changes.</p>
+        <p>Divisions are not permanent. A Division may run hot for a season and then go dormant. Dormant Divisions keep their records and their numbers, and may be reactivated without notice when the operator's interest returns.</p>
+        <p>1. Locate the Division by its code and insignia (see figures below).</p>
+        <p>2. Select a document from the index. Document numbers read Division, type, and sequence: AMR-SR-0004 is the fourth Service Report from Applied Matter Research.</p>
+        <p>3. Adjust Surface Condition to taste. The operator accepts no responsibility for oil.</p>
+      </div>
+    </div>
+
+    <div class="panels">
+      <a class="panel" href="#" data-division="rmd"><div class="ph"><span class="code">1</span><span class="insignia worn" data-insignia="rmd"></span><span class="st">ACTIVE</span></div><div class="cap"><b>1. Reconstructive Maintenance (RMD)</b>Repair, upkeep, and the return of tired equipment to service.</div></a>
+      <a class="panel" href="#" data-division="amr"><div class="ph"><span class="code">2</span><span class="insignia worn" data-insignia="amr"></span><span class="st">ACTIVE</span></div><div class="cap"><b>2. Applied Matter Research (AMR)</b>Heat, hammer, and the deliberate rearrangement of metal.</div></a>
+      <a class="panel" href="#" data-division="sfd"><div class="ph"><span class="code">3</span><span class="insignia worn" data-insignia="sfd"></span><span class="st">DORMANT</span></div><div class="cap"><b>3. Synthetic Folklore (SFD)</b>Official communiqués from places that do not exist.</div></a>
+      <a class="panel" href="#" data-division="tnr"><div class="ph"><span class="code">4</span><span class="insignia worn" data-insignia="tnr"></span><span class="st">REACTIVATED</span></div><div class="cap"><b>4. Tactile Novelty Research (TNR)</b>Small objects, made by hand, for reasons under investigation.</div></a>
+      <a class="panel" href="#" data-division="rcd"><div class="ph"><span class="code">5</span><span class="insignia worn" data-insignia="rcd"></span><span class="st">ACTIVE</span></div><div class="cap"><b>5. Residual Calibration (RCD)</b>Periodic recalibration of the operator. Readings may drift.</div></a>
+    </div>
+
+    <ol class="docs-list">
+      <li data-division="amr"><a href="report.html"><span class="no">AMR-SR-0004</span><span class="ti">Restoration of a London-Pattern Anvil</span><span class="dt">2026.12.03</span></a></li>
+      <li data-division="rcd"><a href="#"><span class="no">RCD-TN-0002</span><span class="ti">On Keeping Tools You No Longer Use</span><span class="dt">2026.11.18</span></a></li>
+      <li data-division="rmd"><a href="#"><span class="no">RMD-SR-0007</span><span class="ti">Bench Grinder: Bearings &amp; Rewire</span><span class="dt">2026.10.30</span></a></li>
+      <li data-division="tnr"><a href="#"><span class="no">TNR-FR-0003</span><span class="ti">Felted Desk Creatures, Batch 3</span><span class="dt">2026.09.22</span></a></li>
+      <li data-division="sfd"><a href="#"><span class="no">SFD-PB-0001</span><span class="ti">The Lighthouse Ministry Reminds You</span><span class="dt">2026.09.12</span></a></li>
+    </ol>
+
+    <div class="folios"><span>FF-000 · 2</span><span>3</span></div>
+  </div>
+</div>
+
+<aside class="condition" aria-label="Surface condition control">
+  <header><span>SURFACE COND.</span><span id="cond-val">0.45</span></header>
+  <div class="knob-wrap"></div>
+  <div class="state"><b id="cond-word">FIELD WORN</b><span>EFF <span id="cond-eff">0.45</span></span></div>
+</aside>
+
+<script src="assets/toys.js"></script>
+</body>
+</html>

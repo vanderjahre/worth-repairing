@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entries · worth repairing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/wr.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/indie.css">
+  <script src="assets/vt.js"></script>
+</head>
+<!-- The register: everything on file, newest first, one sheet per page. -->
+<body class="indie" data-division="hq" data-doc="WR-002-indie">
+
+<main class="pile-wrap">
+  <div class="pile unpaged">
+    <section class="sheet">
+      <div class="sheet-inner">
+        <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+        <button class="ear" type="button" aria-label="Back to the index"><span class="hot"></span><span class="flap"></span><span class="tag">◂ back to the index</span></button>
+
+        <header class="i-head">
+          <a class="brand" href="indie.html" aria-label="Worth Repairing, home">
+            <span class="brand-mark"></span>worth repairing
+          </a>
+          <nav aria-label="Primary">
+            <a href="indie.html#divisions">divisions</a>
+            <a href="indie-entries.html" aria-current="page">entries</a>
+            <a href="indie.html#about">about</a>
+            <a href="indie-contact.html">write in</a>
+          </nav>
+        </header>
+        <div class="i-fields">
+          <div><div class="label">Doc. No.</div><div class="val">WR-002</div></div>
+          <div><div class="label">Register</div><div class="val">All entries</div></div>
+          <div><div class="label">Sheet</div><div class="val" data-reg="sheet">1 of 1</div></div>
+        </div>
+
+        <div class="grid-paper">
+          <article class="flow">
+
+            <h1 class="i-title" style="font-size:32px">Entries</h1>
+            <p class="i-meta">everything on file, newest first · <b data-reg="range"></b></p>
+
+            <ul class="i-docs i-register" data-register data-per="15"></ul>
+
+            <div class="i-endmatter">
+              <nav class="i-route" aria-label="More entries" data-reg="route"></nav>
+            </div>
+
+          </article>
+        </div>
+
+        <footer class="sheet-foot">
+          <div>
+            <p class="label"><b>Form WR-002</b> · Rev. 12/26</p>
+            <p class="label">Uncontrolled copy when printed · <a href="#">RSS</a></p>
+          </div>
+          <span class="label"><a href="indie.html">◂ Back to the index</a></span>
+          <span class="barcode" data-barcode="FF002REGISTER"></span>
+          <span class="pg" data-reg="pg">1/1</span>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabs" aria-label="Divisions">
+    <a class="tab" href="indie-division.html?d=rmd" data-division="rmd" title="Reconstructive Maintenance Division"><span class="insignia" data-insignia="rmd"></span><span>RMD</span></a>
+    <a class="tab" href="indie-division.html?d=amr" data-division="amr" title="Applied Matter Research"><span class="insignia" data-insignia="amr"></span><span>AMR</span></a>
+    <a class="tab" href="indie-division.html?d=sfd" data-division="sfd" title="Synthetic Folklore Division"><span class="insignia" data-insignia="sfd"></span><span>SFD</span></a>
+    <a class="tab" href="indie-division.html?d=tnr" data-division="tnr" title="Tactile Novelty Research"><span class="insignia" data-insignia="tnr"></span><span>TNR</span></a>
+    <a class="tab" href="indie-division.html?d=rcd" data-division="rcd" title="Residual Calibration Division"><span class="insignia" data-insignia="rcd"></span><span>RCD</span></a>
+  </nav>
+</main>
+
+<aside class="i-ctl" aria-label="Page controls">
+  <label>grime <input type="range" min="0" max="1" step="0.01" data-grime-input aria-label="Grime"></label>
+  <span id="cond-word">field worn</span>
+  <label><input type="checkbox" data-marg-toggle> show my scribbles</label>
+</aside>
+
+<script src="assets/entries.js"></script>
+<script src="assets/paper.js" data-toys="assets/toys.js"></script>
+<script src="assets/transit.js"></script>
+</body>
+</html>

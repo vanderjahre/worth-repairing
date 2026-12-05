@@ -1,0 +1,812 @@
+/* ==========================================================================
+   WORTH REPAIRING — "low effort" variant
+   Loads after site.css and keeps its machinery (sheets on a pile, grime,
+   marginalia). Keeps the header box, graph paper and form footer; drops the rest.
+   One typewriter face, a highlighter, and graph paper.
+   ========================================================================== */
+
+body.indie {
+  --font-type: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --hi: color-mix(in srgb, var(--accent) 42%, transparent);
+  font-family: var(--font-type);
+  font-size: 15px;
+}
+body.indie a { color: inherit; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--accent); }
+body.indie a:hover { background: var(--hi); }
+
+/* the sheet: lifted off whatever is under it. The sheet itself carries a
+   tight contact shadow at the edge; the soft wide shadows sit on ::after,
+   trimmed on the right so they don't fall across the divider tabs */
+body.indie .sheet { box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 2px 4px rgba(0,0,0,.35); }
+body.indie .sheet::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  box-shadow: 0 -6px 22px -4px rgba(0,0,0,.4), 0 22px 46px -8px rgba(0,0,0,.8);
+  clip-path: inset(-140px -5px -140px -140px);
+}
+/* a continuation sheet slides up over the one before it while you scroll, so
+   it throws a heavier shadow upward onto that sheet */
+body.indie .sheet + .sheet { box-shadow: 0 0 0 1px rgba(0,0,0,.14), 0 -2px 5px rgba(0,0,0,.4); }
+body.indie .sheet + .sheet::after {
+  box-shadow: 0 -14px 30px -2px rgba(0,0,0,.55), 0 -34px 60px -12px rgba(0,0,0,.4), 0 22px 46px -8px rgba(0,0,0,.8);
+}
+
+/* divider tabs: longer, with a good length tucked under the paper, so the
+   sheet's random tilt and nudge never uncovers the root of a tab or buries
+   its face */
+body.indie .pile-wrap { grid-template-columns: auto 44px; }
+body.indie .tabs { margin-left: -30px; }
+body.indie .tab { width: 74px; padding-left: 34px; }
+body.indie .grid-paper { padding: 12px 48px 24px; }
+
+/* header: one typed line and a rule */
+.i-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 24px 0;
+  padding-bottom: 12px;
+}
+.sheet.cont .i-head { display: none; }
+.i-head .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 18px; }
+.i-head .brand:hover { background: none; }
+.i-head .brand-mark { width: 34px; height: 34px; }
+.i-head nav { margin-left: auto; display: flex; gap: 18px; font-size: 14px; }
+
+/* the header box: what this sheet is, typed into a ruled block */
+.i-fields { flex: none; margin: 0 24px; border: 2px solid var(--ink); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); background: color-mix(in srgb, var(--paper) 70%, transparent); }
+.sheet.cont .i-fields { margin-top: 24px; }
+.i-fields > div { border-right: 1px solid var(--ink); padding: 5px 10px 7px; min-width: 0; }
+.i-fields > :last-child { border-right: 0; }
+.i-fields .val { font-weight: 700; font-size: 15px; line-height: 20px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* last cell: the division this sheet belongs to; hover and the insignia turns */
+.i-fields > .i-div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px 8px 14px; min-width: 0; background: var(--accent); color: var(--on-accent); text-decoration: none; }
+body.indie .i-fields > a.i-div:hover { background: var(--accent); }
+.i-div .label { display: block; color: inherit; opacity: .8; }
+.i-div b { display: block; font-size: 24px; line-height: 24px; margin-top: 2px; letter-spacing: .04em; }
+.i-div .insignia { width: 34px; height: 34px; }
+.i-div:hover .insignia { transform: rotate(var(--spin, 90deg)); }
+body.indie .sheet-foot { font-family: var(--font-body); }
+
+/* type */
+.i-title { font-size: 50px; line-height: 1.02; font-weight: 700; margin: 36px 0 14px; letter-spacing: -.01em; }
+.i-title .dot { color: var(--accent); }
+.i-lede { font-size: 16.5px; line-height: 25px; max-width: 50ch; margin: 0 0 12px; }
+.i-small { font-size: 14px; color: var(--ink-soft); margin: 0 0 24px; }
+body.indie h2 {
+  font-size: 17px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin: 36px 0 12px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--ink);
+}
+body.indie .flow > h2:first-child { margin-top: 24px; }
+body.indie p { margin: 0 0 15px; max-width: 64ch; line-height: 23px; }
+.hl { background: linear-gradient(transparent 50%, var(--hi) 50% 90%, transparent 90%); }
+
+/* the divisions, typed as a list */
+.i-divs { list-style: none; margin: 0 0 8px; padding: 0; }
+.i-divs li { display: grid; grid-template-columns: 30px 52px 1fr auto; gap: 10px; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+.i-divs .insignia { width: 24px; height: 24px; align-self: center; }
+.i-divs li:hover .insignia { transform: rotate(var(--spin, 90deg)); }
+.i-divs .code { justify-self: start; padding: 1px 5px; line-height: 1.2; font-weight: 700; background: var(--accent); color: var(--on-accent); }
+.i-divs .what { display: block; font-size: 14px; color: var(--ink-soft); line-height: 20px; margin-top: 2px; }
+.i-divs .st { justify-self: start; font-size: 13px; color: var(--ink-soft); }
+.i-divs .st.off { text-decoration: line-through; text-decoration-color: var(--red-pencil); }
+.i-divs li.empty { color: var(--ink-faint); }
+
+/* the writing, newest first */
+.i-docs { list-style: none; margin: 0 0 8px; padding: 0; }
+.i-docs li { display: grid; grid-template-columns: 112px 1fr 52px; gap: 12px; padding: 4px 0; line-height: 22px; }
+.i-docs .d { color: var(--ink-soft); font-size: 14px; }
+.i-docs .c { justify-self: end; align-self: start; font-size: 13px; line-height: 1.2; font-weight: 700; padding: 1px 5px; color: var(--ink); background: var(--accent); }
+
+/* report bits */
+
+.i-meta { font-size: 14px; color: var(--ink-soft); margin: 0 0 20px; }
+.i-meta b { color: var(--ink); }
+.i-careful { border: 2px solid var(--ink); padding: 12px 16px; margin: 0 0 20px; max-width: 60ch; }
+.i-careful p { margin: 0; }
+.i-careful b { background: var(--ink); color: var(--paper); padding: 0 5px; margin-right: 6px; }
+body.indie ol.i-steps { margin: 0 0 20px; padding-left: 28px; max-width: 62ch; }
+body.indie ol.i-steps li { margin-bottom: 7px; line-height: 22px; padding-left: 6px; }
+.i-fig { margin: 0 0 20px; }
+.i-fig svg.diagram { width: 100%; max-width: 560px; height: auto; overflow: visible; display: block; }
+.i-fig figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 4px; }
+.i-table { border-collapse: collapse; margin: 0 0 20px; font-size: 14px; min-width: 360px; }
+.i-table caption { text-align: left; font-size: 13px; color: var(--ink-soft); padding-bottom: 4px; }
+.i-table th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--ink); padding: 2px 18px 2px 0; }
+.i-table td { border-bottom: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent); padding: 3px 18px 3px 0; }
+.i-table tr.on td, .i-table tr.hl td { background: var(--hi); }
+
+/* the stamp box, reduced to a dashed rectangle */
+body.indie .inspection { border: 2px dashed var(--ink); background: none; height: 120px; max-width: 520px; }
+body.indie .inspection .grid { display: none; }
+body.indie .inspection .hint { font-family: var(--font-type); text-transform: none; letter-spacing: 0; font-size: 14px; top: 10px; bottom: auto; }
+
+.i-end { text-align: center; color: var(--ink-soft); font-size: 14px; margin-top: 28px; }
+
+
+/* the controls: a slip of paper on the desk */
+.i-ctl {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  background: var(--paper);
+  padding: 10px 14px 12px;
+  font-size: 14px;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 8px 16px -6px rgba(0,0,0,.7);
+  display: grid;
+  gap: 6px;
+  width: 210px;
+}
+.i-ctl label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.i-ctl input { accent-color: var(--accent); margin: 0; }
+.i-ctl input[type="range"] { flex: 1; min-width: 0; }
+.i-ctl #cond-word { font-size: 12px; color: var(--ink-soft); text-transform: lowercase; }
+
+@media (max-width: 719px) {
+  body.indie .grid-paper { padding: 8px 18px 20px; }
+  .i-head, .i-fields { margin-left: 10px; margin-right: 10px; }
+  .i-fields { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .i-fields > :nth-child(2n) { border-right: 0; }
+  .i-fields > :nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+  .i-head { flex-wrap: wrap; }
+  .i-head nav { margin-left: 0; width: 100%; }
+  .i-title { font-size: 36px; }
+  .i-divs li { grid-template-columns: 26px 46px 1fr; }
+  .i-divs .st { grid-column: 3; }
+  .i-docs li { grid-template-columns: 1fr 44px; }
+  .i-docs .d { grid-column: 1 / -1; }
+  .i-ctl { width: 170px; right: 8px; bottom: 8px; }
+  .i-table { min-width: 0; width: 100%; }
+}
+
+/* coming back from a demo: the pile starts below the screen and slides up (transit.js) */
+html.arriving .pile-wrap, html.arriving .i-ctl { translate: 0 115vh; }
+html.rising .pile-wrap, html.rising .i-ctl { transition: translate .85s cubic-bezier(.2, .75, .25, 1); }
+.i-docs .demo-tag { font-size: 12px; color: var(--ink-soft); margin-left: 6px; }
+
+/* ==========================================================================
+   DIVISION HOME — a coloured banner, then a table of contents
+   ========================================================================== */
+.i-banner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; background: var(--accent); color: var(--on-accent); border: 2px solid var(--ink); padding: 22px 28px 24px; margin: 24px 0 24px; }
+.i-banner .label { color: inherit; opacity: .8; }
+.i-banner .code { font-size: 112px; line-height: .86; font-weight: 700; letter-spacing: -.02em; margin: 14px 0 10px -4px; }
+.i-banner h1 { margin: 0; font-size: 22px; line-height: 26px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+.i-banner .meta { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-size: 13px; }
+.i-banner .st { background: var(--ink); color: var(--paper); padding: 1px 7px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.i-banner .st.off { text-decoration: line-through; text-decoration-color: var(--red-pencil); text-decoration-thickness: 2px; }
+.i-banner .insignia { width: 156px; height: 156px; margin-right: 6px; }
+.i-banner:hover .insignia { transform: rotate(var(--spin, 90deg)); }
+
+.i-toc { list-style: none; margin: 0 0 8px; padding: 0; }
+.i-toc li { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; }
+.i-toc .no { flex: none; width: 116px; font-size: 13px; color: var(--ink-soft); }
+.i-toc .t { flex: 0 1 auto; min-width: 0; font-size: 17px; line-height: 24px; }
+.i-toc .ty { font-size: 12px; color: var(--ink-soft); white-space: nowrap; margin-left: 4px; }
+.i-toc .lead { flex: 1 1 24px; min-width: 24px; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 45%, transparent); transform: translateY(-5px); }
+.i-toc .dt { flex: none; font-size: 14px; }
+
+@media (max-width: 719px) {
+  .i-banner { grid-template-columns: minmax(0, 1fr) 84px; padding: 16px 16px 18px; gap: 12px; }
+  .i-banner .code { font-size: 64px; }
+  .i-banner h1 { font-size: 17px; line-height: 21px; }
+  .i-banner .insignia { width: 84px; height: 84px; margin: 0; }
+  .i-toc li { flex-wrap: wrap; gap: 2px 10px; }
+  .i-toc .no { width: 100%; }
+  .i-toc .t { flex: 1 1 0; }
+}
+
+/* ==========================================================================
+   PAGE TO PAGE (vt.js) — a new page lands on top; going back, it falls away.
+   Only the sheets (.pile, named by vt.js) move; the tabs and the rest of each page
+   is the "root" snapshot, which stays put underneath.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+}
+::view-transition-old(root), ::view-transition-new(root) { mix-blend-mode: normal; }
+/* forward: the old page holds still while the new paper slides up over it and
+   settles; the new page's desk and controls take over the moment it lands */
+html:active-view-transition-type(forward)::view-transition-old(root) { animation: none; }
+html:active-view-transition-type(forward)::view-transition-new(root) { animation: vt-appear .78s step-end both; }
+::view-transition-new(incoming) { animation: vt-in .64s cubic-bezier(.2, .8, .25, 1) .14s both; }
+/* back: the index is already on the desk; the current paper drops off the bottom */
+html:active-view-transition-type(back)::view-transition-old(root) { animation: none; opacity: 0; }
+html:active-view-transition-type(back)::view-transition-new(root) { animation: none; }
+::view-transition-old(outgoing) { animation: vt-out .62s cubic-bezier(.5, 0, .85, .4) both; }
+@keyframes vt-in { from { transform: translateY(105vh) rotate(2.2deg); } to { transform: none; } }
+@keyframes vt-out { to { transform: translate(30px, 112vh) rotate(-3deg); } }
+@keyframes vt-appear { from { opacity: 0; } to { opacity: 1; } }
+
+/* ==========================================================================
+   THE DOG-EAR — mouse into the top-left corner of a sheet and it folds down
+   with a way back to the index (transit.js handles the click). The corner is
+   really cut out of the sheet with a mask, so whatever is under the paper
+   shows through; the flap is just the back of the fold.
+   ========================================================================== */
+@property --cut { syntax: "<length>"; inherits: true; initial-value: 0px; }
+.sheet:has(.ear) {
+  --cut: 0px;
+  transition: --cut .3s cubic-bezier(.3, 1.5, .5, 1);
+  /* everything (shadow and marginalia included), minus a triangle at the corner */
+  mask:
+    linear-gradient(#000 0 0) -600px -600px / calc(100% + 1200px) calc(100% + 1200px) no-repeat border-box no-clip,
+    linear-gradient(135deg, #000 calc(var(--cut) * var(--z) * .70711), transparent 0) 0 0 / 100% 100% no-repeat border-box no-clip;
+  mask-composite: subtract;
+}
+.sheet:has(.ear:hover, .ear:focus-visible) { --cut: 56px; }
+.ear { all: unset; position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 6; }
+.ear .hot { position: absolute; left: 0; top: 0; width: 60px; height: 60px; clip-path: polygon(0 0, 100% 0, 0 100%); cursor: pointer; }
+.ear .flap {
+  position: absolute; left: 0; top: 0; width: var(--cut); height: var(--cut); pointer-events: none;
+  background: linear-gradient(135deg, transparent 50%, #c9bfa4 50%, #e9e2cf 100%);
+  filter: drop-shadow(3px 4px 3px rgba(0, 0, 0, .28));
+}
+.ear .tag {
+  position: absolute; left: 64px; top: 2px; white-space: nowrap; cursor: pointer;
+  font-family: var(--font-type); font-size: 13px; font-weight: 700; line-height: 18px;
+  background: var(--ink); color: var(--paper); padding: 2px 8px;
+  opacity: 0; transform: translateX(-8px); pointer-events: none;
+  transition: opacity .18s, transform .22s cubic-bezier(.3, 1.5, .5, 1);
+}
+.ear:hover .tag, .ear:focus-visible .tag { opacity: 1; transform: none; pointer-events: auto; }
+.ear:focus-visible .hot { outline: 2px solid var(--accent); }
+/* no mouse to hover with: leave a small fold showing so the corner can be found */
+@media (hover: none) { .sheet:has(.ear) { --cut: 24px; } }
+
+/* ==========================================================================
+   THE MAT — the whole desk is a self-healing cutting mat: a dull grey-green
+   with its grid printed faintly all over. It scrolls with the page, so the
+   sheets slide over it.
+   ========================================================================== */
+html:has(body.indie) { background: #393d38; }
+body.indie {
+  background-color: #393d38;
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255,255,255,.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,.028) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: center top;
+}
+
+/* ==========================================================================
+   PHOTOS — a print taped to the sheet. A white border, a slight tilt, two
+   strips of masking tape across the top corners, and a caption written on
+   the border in pen. In Markdown: {% photo "src.jpg", "caption" %}
+     .photo            one print, up to 520px wide
+     .photo.wide       full width of the text column
+     .photos           a few prints side by side, overlapping a little
+   Set --tilt on one to override its lean.
+   ========================================================================== */
+.photo, .video {
+  --tilt: -1.3deg; position: relative; margin: 30px auto 30px 8px; width: min(100%, 520px); transform: rotate(var(--tilt));
+  background: #f7f4ec; box-shadow: 0 1px 1px rgba(0,0,0,.25), 0 6px 14px -6px rgba(0,0,0,.45);
+}
+.photo:nth-of-type(even) { --tilt: 1.1deg; }
+.photo.wide { width: 100%; margin-left: 0; --tilt: -.6deg; }
+.photo .print, .video .print {
+  position: relative; padding: 9px 9px 0;
+}
+.photo img, .video img { display: block; width: 100%; height: auto; filter: sepia(calc(.1 + var(--g, .5) * .2)) saturate(.85) contrast(1.03); }
+/* the print's gloss and a little wear, more with grime */
+.photo .print::after, .video .print::after {
+  content: ""; position: absolute; inset: 9px 9px auto; aspect-ratio: var(--ar, 3 / 2); pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.16), transparent 35%, transparent 70%, rgba(255,255,255,.08));
+  box-shadow: inset 0 0 calc(10px + var(--g, .5) * 30px) rgba(60, 40, 10, calc(var(--g, .5) * .25));
+}
+.photo figcaption, .video figcaption {
+  font-family: "Reenie Beanie", cursive; font-size: 25px; line-height: 1; color: #2a2a3a;
+  padding: 4px 12px 8px; min-height: 34px;
+}
+/* masking tape: see-through, with torn ends */
+.photo::before, .photo::after, .video::before, .video::after {
+  content: ""; position: absolute; z-index: 2; top: -11px; width: 92px; height: 26px; pointer-events: none;
+  background: linear-gradient(rgba(240, 230, 200, .72), rgba(222, 210, 176, .7));
+  clip-path: polygon(3% 0, 97% 0, 100% 16%, 96% 32%, 100% 50%, 97% 67%, 100% 84%, 96% 100%, 4% 100%, 0 86%, 3% 69%, 0 51%, 4% 35%, 0 18%);
+}
+.photo::before, .video::before { left: -26px; transform: rotate(-38deg); }
+.photo::after, .video::after { right: -26px; transform: rotate(36deg); }
+
+.photos { display: flex; gap: 0; margin: 30px 0; padding-left: 8px; max-width: 600px; }
+.photos .photo { flex: 1 1 0; margin: 0; width: auto; }
+.photos .photo + .photo { margin-left: -14px; margin-top: 18px; }
+.photos .photo:nth-child(odd) { --tilt: -2deg; }
+.photos .photo:nth-child(even) { --tilt: 1.6deg; z-index: 1; }
+/* in a row, one strip of tape across the top of each */
+.photos .photo::before { left: 50%; top: -12px; transform: translateX(-50%) rotate(-3deg); }
+.photos .photo::after { display: none; }
+
+/* ==========================================================================
+   VIDEO — a still from the video, taped on like a photo, with a play stamp.
+   Nothing loads from YouTube until it's pressed (media.js); then the print
+   straightens up and the player takes the still's place.
+   In Markdown: {% video "youtube-id", "caption" %}
+   ========================================================================== */
+.video { --tilt: .9deg; width: min(100%, 600px); transition: transform .35s cubic-bezier(.2, .8, .3, 1); }
+.video .print::after { --ar: 16 / 9; }
+.video .frame { position: relative; aspect-ratio: 16 / 9; background: #111; overflow: hidden; }
+.video .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.video .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video .play { all: unset; position: absolute; inset: 0; cursor: pointer; display: grid; place-items: center; }
+.video .play .disc {
+  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent); border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 rgba(0,0,0,.45); transform: rotate(-8deg); transition: transform .2s cubic-bezier(.2, 1.4, .4, 1);
+}
+.video .play .disc svg { width: 30px; height: 30px; margin-left: 5px; fill: currentColor; }
+.video .play:hover .disc, .video .play:focus-visible .disc { transform: rotate(-8deg) scale(1.1); }
+.video .play:focus-visible .disc { outline: 3px solid var(--paper); outline-offset: 3px; }
+.video .play .slip {
+  position: absolute; left: 10px; bottom: 10px; background: var(--paper); color: var(--ink);
+  font-family: var(--font-type); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px;
+}
+.video figcaption small { display: block; margin-top: 4px; font-family: var(--font-type); font-size: 11.5px; color: var(--ink-soft); }
+.video figcaption small a { text-decoration: underline; }
+.video.playing { transform: none; }
+.video.playing .print::after { display: none; }
+
+/* ==========================================================================
+   CODE — inline code is typed in a box; a listing is a strip of green-bar
+   printer paper, sprocket holes and all, with a copy button (media.js).
+   In Markdown: `inline`, and ``` fenced blocks (Eleventy highlights them
+   into the .k / .s / .c / .n classes below).
+   ========================================================================== */
+body.indie :not(pre) > code {
+  font-family: var(--font-mono); font-size: .86em; padding: 0 4px;
+  background: color-mix(in srgb, var(--paper-3) 55%, transparent); border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+}
+.i-code { margin: 0 0 22px; max-width: 640px; }
+.i-code .bar {
+  display: flex; align-items: baseline; gap: 10px; padding: 3px 10px;
+  background: var(--ink); color: var(--paper); font-size: 13px;
+}
+.i-code .bar b { letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+.i-code .bar .lang { margin-left: auto; opacity: .6; font-size: 12px; }
+.i-code .copy {
+  all: unset; cursor: pointer; font-size: 12px; font-weight: 700; padding: 0 6px; margin-right: -4px;
+  border: 1px solid color-mix(in srgb, var(--paper) 50%, transparent);
+}
+.i-code .copy:hover, .i-code .copy:focus-visible { background: var(--paper); color: var(--ink); }
+.i-code pre {
+  margin: 0; overflow-x: auto; position: relative;
+  padding: 6px 30px 6px 30px; counter-reset: ln;
+  font-family: var(--font-mono); font-size: 13.5px; line-height: 24px; color: #1f2a22;
+  /* green-bar paper: bands every two lines, sprocket holes down both edges */
+  background:
+    radial-gradient(circle at 12px 12px, rgba(0,0,0,.28) 0 4px, transparent 4.5px) left top / 24px 24px repeat-y,
+    radial-gradient(circle at 12px 12px, rgba(0,0,0,.28) 0 4px, transparent 4.5px) right top / 24px 24px repeat-y,
+    linear-gradient(to right, transparent 23px, rgba(0,0,0,.12) 23px 24px, transparent 24px calc(100% - 24px), rgba(0,0,0,.12) 0 calc(100% - 23px), transparent 0),
+    repeating-linear-gradient(#dbe8d2 0 48px, #f3f1e6 48px 96px);
+  background-origin: border-box; background-position-y: 6px, 6px, 0, 6px;
+  box-shadow: 0 2px 5px -2px rgba(0,0,0,.35);
+}
+.i-code pre code { display: block; width: max-content; min-width: 100%; }
+.i-code .ln { display: block; padding-left: 34px; position: relative; white-space: pre; }
+.i-code .ln::before {
+  counter-increment: ln; content: counter(ln); position: absolute; left: 0; width: 24px; text-align: right;
+  color: rgba(31, 42, 34, .4);
+}
+.i-code .k { font-weight: 600; }
+.i-code .s { color: #7a3b12; }
+.i-code .c { color: #5d6b5f; font-style: italic; }
+.i-code .n { color: #1d4f8a; }
+.i-code .copy.done::after { content: " ✓"; }
+
+/* ==========================================================================
+   PULL QUOTE — a line worth lifting out, typed big between heavy rules.
+   ========================================================================== */
+.i-pull {
+  margin: 30px 0 30px; padding: 16px 0 14px 46px; max-width: 600px; position: relative;
+  border-top: 3px solid var(--ink); border-bottom: 1px solid var(--ink);
+}
+.i-pull::before {
+  content: "\201C"; position: absolute; left: 0; top: 6px;
+  font-size: 76px; line-height: 1; font-weight: 700; color: var(--accent);
+}
+body.indie .i-pull p { font-size: 25px; line-height: 33px; font-weight: 700; margin: 0; max-width: none; letter-spacing: -.01em; }
+.i-pull cite { display: block; margin-top: 10px; font-style: normal; font-size: 13px; color: var(--ink-soft); }
+
+/* ==========================================================================
+   FOOTNOTES — a raised number in the text; the notes are typed small at the
+   end, under a short rule. Hover a number and its note lights up.
+   In Markdown: text[^1] … [^1]: the note (markdown-it-footnote).
+   ========================================================================== */
+.fn { font-size: 11px; line-height: 0; vertical-align: super; font-weight: 700; }
+.fn a { text-decoration: none; padding: 0 2px; border: 1px solid var(--ink); background: var(--paper); }
+body.indie .fn a:hover, .fn a:focus-visible { background: var(--ink); color: var(--paper); }
+/* end matter (footnotes, then previous / next) sits at the foot of the last
+   sheet, above the form footer; paper.js pushes .i-endmatter down */
+.i-endmatter { padding-top: 24px; }
+.i-notes { margin: 0 0 20px; padding-top: 10px; max-width: 66ch; font-size: 13px; line-height: 19px; color: var(--ink-soft); border-top: 1px solid var(--ink); }
+/* labelled as a chip, like the ruled NOTES area, so it doesn't read as copy */
+body.indie .i-notes-h {
+  display: inline-block; margin: -21px 0 10px; padding: 2px 8px; border: 0;
+  background: var(--ink); color: var(--paper); font-size: 11px; line-height: 16px; letter-spacing: .14em;
+}
+.i-notes ol { margin: 0; padding-left: 24px; }
+.i-notes li { margin-bottom: 6px; padding: 1px 4px; }
+.i-notes li.lit, .i-notes li:target { background: var(--hi); color: var(--ink); }
+.i-notes .back { text-decoration: none; margin-left: 4px; }
+
+/* ==========================================================================
+   ATTACHMENTS — a smaller slip of paper stapled to the sheet, listing the
+   files that go with the entry. In front matter: attachments: [{ file, what }]
+   ========================================================================== */
+.i-attach {
+  --tilt: 1.4deg; position: relative; margin: 34px 0 30px 24px; max-width: 440px; padding: 14px 18px 12px 22px;
+  background: #f1e7c6; /* a carbon copy, the yellow part */
+  background-image: repeating-linear-gradient(transparent 0 23px, rgba(120, 90, 30, .16) 23px 24px);
+  background-position: 0 39px;
+  transform: rotate(var(--tilt));
+  box-shadow: 0 1px 1px rgba(0,0,0,.2), 0 8px 16px -8px rgba(0,0,0,.5);
+}
+/* the staple, through the slip's top-left corner */
+.i-attach::before {
+  content: ""; position: absolute; left: 10px; top: 8px; width: 34px; height: 4px; border-radius: 2px;
+  transform: rotate(-32deg);
+  background: linear-gradient(#e9ebec, #9aa1a6 55%, #5f666b);
+  box-shadow: 0 1px 1px rgba(0,0,0,.45), 0 0 0 .5px rgba(0,0,0,.25);
+}
+.i-attach .head { display: flex; justify-content: space-between; align-items: baseline; padding-left: 26px; margin-bottom: 8px; }
+.i-attach .head b { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.i-attach .head span { font-size: 12px; color: var(--ink-soft); }
+.i-attach ul { list-style: none; margin: 0; padding: 0; }
+.i-attach li { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px dashed rgba(60, 45, 15, .35); }
+.i-attach .ix { font-weight: 700; color: var(--ink-soft); }
+.i-attach a { font-weight: 700; }
+.i-attach .what { display: block; font-size: 13px; line-height: 18px; color: var(--ink-soft); }
+.i-attach .sz { font-size: 12px; color: var(--ink-soft); white-space: nowrap; }
+.i-attach .sz::before { content: ""; display: inline-block; width: 1em; }
+
+/* ==========================================================================
+   PREVIOUS / NEXT — the routing box at the end of an entry: where this sits
+   among its division's documents. Same ruled boxes as the header.
+   ========================================================================== */
+.i-route { margin: 0; border: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
+.i-route > a { display: block; padding: 7px 12px 10px; text-decoration: none; min-width: 0; }
+.i-route > a + a { border-left: 1px solid var(--ink); text-align: right; }
+.i-route .label { display: block; }
+.i-route .no { display: block; font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.i-route .t { display: block; font-weight: 700; line-height: 21px; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.i-route > .none { color: var(--ink-faint); }
+.i-route > .none .t { text-decoration: none; font-weight: 400; }
+.i-route .all { grid-column: 1 / -1; border-top: 1px solid var(--ink); border-left: 0; text-align: center; padding: 5px; font-size: 13px; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+body.indie .i-route > a:hover { background: var(--hi); }
+
+/* ==========================================================================
+   TWO COLUMNS (trial) — body.two-col, switched on with ?cols=2 or the
+   checkbox on the controls slip. Smaller type set in two columns with a
+   faint rule between; anything wide spans both.
+   ========================================================================== */
+body.indie.two-col { font-size: 14px; }
+body.two-col .flow {
+  column-count: 2; column-gap: 34px; column-fill: balance;
+  column-rule: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+}
+body.two-col p { max-width: none; line-height: 21px; margin-bottom: 13px; }
+body.two-col .i-lede { font-size: 16px; line-height: 24px; max-width: 60ch; }
+body.two-col h2 { font-size: 15px; margin: 26px 0 10px; break-after: avoid; }
+body.two-col .flow > h2:first-child { margin-top: 0; }
+body.two-col ol.i-steps { max-width: none; padding-left: 22px; }
+body.two-col ol.i-steps li { line-height: 20px; padding-left: 4px; }
+body.two-col .i-table { min-width: 0; width: 100%; font-size: 13px; }
+body.two-col .i-careful { max-width: none; }
+body.two-col .i-attach { margin-left: 10px; margin-right: 6px; }
+
+/* the wide things span both columns */
+body.two-col .flow > :is(.i-title, .i-meta, .i-lede, .i-banner, .photos, .photo.wide, .video, .i-code, .i-fig, .i-pull, .inspection, .i-endmatter, .notes-fill) { column-span: all; }
+body.two-col .flow > .i-lede { margin-bottom: 24px; }
+/* and nothing breaks across the gap */
+body.two-col :is(figure, blockquote, .i-careful, .i-attach, .i-table, li, .photos) { break-inside: avoid; }
+body.two-col .photo:not(.wide) { margin-left: 6px; margin-right: 6px; width: auto; }
+
+/* ==========================================================================
+   A PHOTO, PICKED UP (media.js) — the print lifts off the sheet to fill the
+   screen; the papers behind fade back
+   ========================================================================== */
+.photo:not(.photo-up) { cursor: zoom-in; }
+.photo:not(.photo-up):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.photo-shade {
+  position: fixed; inset: 0; z-index: 90; cursor: zoom-out;
+  background: color-mix(in srgb, #1e211d 72%, transparent);
+  backdrop-filter: blur(2px);
+}
+.photo.photo-up {
+  position: fixed; z-index: 91; margin: 0; cursor: zoom-out; transform-origin: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 30px 60px -10px rgba(0,0,0,.7);
+}
+.photo.photo-up:focus { outline: none; }
+.photo-up.from-row::before { left: 50%; top: -12px; transform: translateX(-50%) rotate(-3deg); }
+.photo-up.from-row::after { display: none; }
+
+/* a sheet that broke early: the leftover space says so, in the footnotes' grey */
+.blank-fill { display: grid; place-items: center; margin-top: var(--u); }
+.blank-fill span {
+  font-size: 13px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; text-align: center;
+  color: var(--ink-soft);
+}
+.blank-fill span::before { content: "< "; }
+.blank-fill span::after { content: " >"; }
+body.two-col .flow > .blank-fill { column-span: all; }
+
+
+/* ==========================================================================
+   THE CORRESPONDENCE FORM — the last page of the catalogue: a printed form
+   you fill in and post. What you write goes in as ballpoint handwriting on
+   the printed lines; posting it stamps it RECEIVED and the office fills in
+   its own box (mailform.js).
+   ========================================================================== */
+.mail-form {
+  --pen: #24407e; /* ballpoint blue */
+  --hand: 26px;
+}
+.mail-form > :not(.i-title, .i-lede) { max-width: 640px; }
+.mf-sec { position: relative; } /* the RECEIVED stamp lands on the letter */
+.mail-form :where(input:not([type="checkbox"], [type="radio"]), textarea, output) {
+  font-family: var(--font-hand); font-size: var(--hand); color: var(--pen);
+  background: none; border: 0; outline: 0; padding: 0; min-width: 0;
+}
+.mf-print { font-size: 13px; color: var(--ink-soft); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 14px; }
+.mf-sec { border: 0; border-top: 2px solid var(--ink); margin: 0 0 18px; padding: 8px 0 0; min-width: 0; }
+.mf-sec legend {
+  float: left; width: 100%; padding: 0; margin: 0 0 8px;
+  font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+}
+.mf-sec legend + * { clear: both; }
+.mf-sec legend .n {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px;
+  background: var(--ink); color: var(--paper); letter-spacing: 0;
+}
+.mf-sec legend small { font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: var(--ink-soft); margin-left: 8px; }
+
+/* a blank to write on: label printed small, then a dotted line */
+.mf-sender { display: grid; grid-template-columns: 1fr 1.3fr; column-gap: 24px; }
+.mf-sender legend { grid-column: 1 / -1; }
+.mf-line { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
+.mf-line .label { flex: none; white-space: nowrap; }
+.mf-line :is(input, output) {
+  flex: 1; height: 34px; line-height: 34px;
+  border-bottom: 1.5px dotted var(--ink-soft);
+}
+.mf-line input:focus { border-bottom-style: solid; border-bottom-color: var(--ink); }
+
+/* tick boxes: printed squares, ticked by hand */
+.mf-ticks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; }
+.mf-ticks label { display: flex; align-items: baseline; gap: 10px; cursor: pointer; line-height: 22px; }
+.mf-ticks input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mf-ticks i { flex: none; position: relative; top: 3px; width: 16px; height: 16px; border: 1.5px solid var(--ink); }
+.mf-ticks i::after {
+  content: "✓"; position: absolute; left: -2px; top: -16px; font-family: var(--font-hand); font-size: 34px; line-height: 1;
+  color: var(--pen); transform: rotate(-6deg) scale(.4); opacity: 0; transition: transform .14s cubic-bezier(.3, 1.8, .5, 1), opacity .1s;
+}
+.mf-ticks input:checked + i::after { opacity: 1; transform: rotate(-6deg) scale(1); }
+.mf-ticks input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mf-other { grid-column: 1 / -1; }
+.mf-other input:not([type="checkbox"]) { flex: 1; height: 28px; line-height: 28px; border-bottom: 1.5px dotted var(--ink-soft); }
+.mf-sec:last-of-type .mf-ticks { grid-template-columns: 1fr; }
+.mf-aside { display: block; font-size: 13px; color: var(--ink-soft); }
+
+/* circle one: the pen draws a loose ring round your choice */
+.mf-circles { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.mf-circles label { position: relative; cursor: pointer; padding: 4px 10px; font-weight: 700; letter-spacing: .06em; }
+.mf-circles input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mf-circles span::after {
+  content: ""; position: absolute; inset: -2px -4px; border: 2px solid var(--pen); border-radius: 50% 46% 52% 44% / 55% 48% 52% 45%;
+  transform: rotate(-4deg) scale(.6); opacity: 0; transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), opacity .1s;
+}
+.mf-circles input:checked + span::after { opacity: .85; transform: rotate(-4deg) scale(1); }
+.mf-circles input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 4px; }
+.mf-circles [data-division] span { border-bottom: 3px solid var(--accent); }
+
+/* the message: ruled lines, writing sits on them */
+.mail-form textarea {
+  display: block; width: 100%; resize: vertical; line-height: 32px; min-height: calc(32px * 5); padding-top: 7px; box-sizing: border-box;
+  background: repeating-linear-gradient(transparent 0 31px, color-mix(in srgb, var(--ink-soft) 55%, transparent) 31px 32px);
+  background-attachment: local;
+}
+
+.mf-close { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; margin: 6px 0 22px; }
+.mf-sign input { font-size: 34px; }
+.mf-date output { display: block; }
+
+/* the mailing panel: address, stamp box, the button */
+.mf-post {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 14px 20px; align-items: center;
+  border: 2px solid var(--ink); padding: 14px 16px; margin-bottom: 18px;
+}
+.mf-address { grid-column: 1 / 3; align-self: start; }
+.mf-address p { margin: 4px 0 0; font-weight: 700; line-height: 21px; }
+.mf-stamp {
+  grid-column: 3; grid-row: 1 / 3; align-self: start; width: 86px; height: 100px; display: grid; place-items: center;
+  border: 1.5px dashed var(--ink-soft); text-align: center; font-size: 11px; line-height: 14px; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-soft);
+}
+.mf-send {
+  justify-self: start; cursor: pointer; font: 700 15px var(--font-type); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--paper); background: var(--ink); border: 0; padding: 9px 22px;
+  box-shadow: 3px 3px 0 var(--accent);
+}
+.mf-send:hover { box-shadow: 4px 4px 0 var(--accent); translate: -1px -1px; }
+.mf-send:active { box-shadow: 1px 1px 0 var(--accent); translate: 2px 2px; }
+.mf-send:disabled { cursor: default; opacity: .45; box-shadow: none; translate: none; }
+.mf-small { margin: 0; font-size: 12px; line-height: 17px; color: var(--ink-soft); }
+/* once posted: a franking mark lands in the stamp box */
+.mf-stamp.franked { border-style: solid; color: var(--accent); }
+.mf-stamp.franked span { display: none; }
+.mf-stamp.franked::before {
+  content: "FF\APAID\A" attr(data-day); white-space: pre; font: 900 14px/16px var(--font-display); font-stretch: 125%;
+  border: 2.5px solid currentColor; border-radius: 50%; width: 66px; height: 66px; display: grid; place-content: center;
+  transform: rotate(-12deg); mix-blend-mode: multiply; animation: thunk .18s cubic-bezier(.3, 1.8, .5, 1);
+}
+
+/* for office use: hatched and greyed, filled in by the office after posting */
+.mf-office {
+  padding: 8px 10px 10px; border: 1.5px solid var(--ink-soft); color: var(--ink-soft);
+  background: repeating-linear-gradient(-45deg, transparent 0 7px, color-mix(in srgb, var(--ink-soft) 12%, transparent) 7px 8px);
+}
+.mf-office .cells { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 6px; border-top: 1px solid var(--ink-soft); }
+.mf-office .cells > div { padding: 4px 8px 2px; border-right: 1px solid var(--ink-soft); min-height: 46px; }
+.mf-office .cells > :last-child { border-right: 0; }
+.mf-office b { display: block; font: 400 24px/30px var(--font-hand); color: #3a3833; transform: rotate(-2deg); }
+
+/* a form returned for something missing: the section gets a red pencil mark */
+.mf-sec.missing legend::after, .mf-line.missing .label::after {
+  content: attr(data-why); margin-left: 10px; font: 400 22px var(--font-hand); letter-spacing: 0; text-transform: none; color: #b3261e;
+}
+.mf-line.missing :is(input) { border-bottom: 2px solid #b3261e; }
+.mf-sec .stamp { z-index: 3; }
+
+@media (max-width: 640px) {
+  .mf-ticks, .mf-close { grid-template-columns: 1fr; }
+  .mf-office .cells { grid-template-columns: 1fr 1fr; }
+}
+
+/* ==========================================================================
+   THE REGISTER — all entries, newest first, a sheet at a time (entries.js).
+   Ruled rows, one line each, so a sheet always holds the same number.
+   ========================================================================== */
+.i-register li { border-bottom: 1px dashed color-mix(in srgb, var(--ink) 25%, transparent); padding: 4px 0; line-height: 22px; }
+.i-register li > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.i-register .kind { font-size: 13px; color: var(--ink-soft); margin-left: 10px; }
+.i-register + .i-endmatter { padding-top: 24px; }
+
+/* the index's way through to the rest of the register */
+.i-more { display: flex; justify-content: flex-end; margin: 6px 0 0; }
+.i-more a {
+  font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
+  border: 1.5px solid var(--ink); padding: 4px 12px;
+}
+body.indie .i-more a:hover { background: var(--ink); color: var(--paper); }
+.i-reg-range { font-size: 12px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: var(--ink-soft); margin-left: 8px; }
+.i-register li.none { color: var(--ink-soft); }
+
+/* ==========================================================================
+   THE INDEX'S TOP — text on the left, a moving figure on the right (orbit.js)
+   ========================================================================== */
+.i-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px; align-items: center; margin: 4px 0 10px; }
+.i-hero .i-title { font-size: 34px; white-space: nowrap; margin: 0 0 14px; }
+.i-hero .i-lede { font-size: 14.5px; line-height: 23px; max-width: none; }
+.i-hero .i-small { font-size: 13px; margin: 0; }
+.i-orbit { margin: 0; position: relative; width: 100%; max-width: 230px; justify-self: center; }
+.i-orbit canvas { display: block; width: 100%; aspect-ratio: 1 / .92; }
+.i-orbit figcaption { text-align: center; margin-top: 2px; }
+@media (max-width: 719px) {
+  .i-hero { grid-template-columns: 1fr; }
+  .i-hero .i-title { font-size: 32px; }
+  .i-orbit { max-width: 320px; justify-self: center; }
+}
+
+/* ==========================================================================
+   ABOUT — the operator's portrait, printed on the sheet as a coarse one-ink
+   halftone (assets/profile-halftone.png, made from ProfilePicture.jpg), with
+   the text beside it. The PNG is ink on transparent: the paper is the sheet's.
+   ========================================================================== */
+.i-about { display: grid; grid-template-columns: minmax(0, .26fr) minmax(0, 1fr); gap: 26px; align-items: start; margin-top: 4px; }
+.i-portrait { margin: 4px 0 0; }
+.i-portrait img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+.i-portrait figcaption { margin-top: 9px; }
+.i-about-text p { margin-top: 0; }
+@media (max-width: 719px) {
+  .i-about { grid-template-columns: 1fr; }
+  .i-portrait { max-width: 240px; }
+}
+
+/* ==========================================================================
+   DOCUMENT TEXT — entries and reports (body.i-doc) set a size smaller than
+   the index, one column by default, with the margin beside it for notes
+   ========================================================================== */
+body.indie.i-doc { font-size: 13px; }
+body.i-doc .flow p { line-height: 20px; margin-bottom: 13px; max-width: 72ch; }
+body.i-doc .i-lede { font-size: 14.5px; line-height: 22px; max-width: 60ch; }
+body.i-doc .i-meta { font-size: 12.5px; margin-bottom: 18px; }
+body.indie.i-doc h2 { font-size: 14.5px; margin: 30px 0 10px; }
+body.indie.i-doc ol.i-steps li { line-height: 20px; margin-bottom: 6px; }
+body.i-doc .i-table { font-size: 12.5px; }
+
+/* ==========================================================================
+   VERDICT — was it worth repairing? An entry's "verdict:" front matter
+   (yes / no / barely) puts a rubber stamp in a dotted box beside previous /
+   next on the last sheet, a box in the header, and a small mark after the
+   title in the lists.
+   ========================================================================== */
+.v-stamp, .v-mark, .i-vbox { --v-ink: color-mix(in srgb, var(--accent) 82%, var(--ink)); }
+:is(.v-stamp, .v-mark, .i-vbox)[data-v="no"] { --v-ink: var(--ink); }
+.i-close.has-verdict { display: grid; grid-template-columns: minmax(0, 1fr) 192px; grid-template-areas: "route verdict"; gap: 12px; }
+.i-close .i-route { grid-area: route; }
+/* with a margin, the box sits out in its bottom corner */
+body.has-margin .pile:not(.unpaged) .i-close.has-verdict { margin-right: -150px; grid-template-columns: minmax(0, 1fr) 222px; }
+.i-verdict {
+  grid-area: verdict; position: relative; min-height: 104px; padding: 20px 6px 10px;
+  border: 2px dotted var(--ink-soft); display: flex; align-items: center; justify-content: center;
+}
+.i-verdict > .label { position: absolute; top: 4px; left: 8px; }
+/* the stamp itself: allowed to land a little crooked and past the box */
+.v-stamp {
+  display: block; pointer-events: none; transform: rotate(-7deg);
+  font-family: var(--font-display); font-stretch: 125%; font-weight: 900; text-transform: uppercase;
+  color: var(--v-ink); border: 3px solid currentColor; outline: 1.5px solid currentColor; outline-offset: 2px;
+  padding: 5px 10px 6px; text-align: center; line-height: .95; letter-spacing: .05em; white-space: nowrap;
+  mix-blend-mode: multiply; opacity: .86; filter: url(#ff-wear);
+}
+.v-stamp[data-v="barely"] { border-style: dashed; }
+/* not stamped yet: toys.js brings it down when the box scrolls into view */
+.i-verdict .v-stamp:not(.down) { opacity: 0; }
+.i-verdict .v-stamp.stamping { animation: v-thunk .34s cubic-bezier(.3, 1.3, .5, 1) both; }
+.i-verdict.jolt { animation: v-jolt .24s ease-out .16s; }
+@keyframes v-thunk {
+  0%   { opacity: 0;   transform: rotate(-1deg) scale(2.2); }
+  55%  { opacity: .95; transform: rotate(-7deg) scale(.94); }
+  100% { opacity: .86; transform: rotate(-7deg) scale(1); }
+}
+@keyframes v-jolt { 30% { transform: translate(1px, 2px); } }
+.v-stamp .big { display: block; font-size: 17px; }
+.v-stamp .small { display: block; font-family: var(--font-mono); font-size: 9px; font-weight: 600; letter-spacing: .1em; margin-top: 5px; }
+@media (max-width: 640px) {
+  .i-close.has-verdict { grid-template-columns: minmax(0, 1fr); grid-template-areas: "verdict" "route"; }
+}
+.i-vbox .val::before { color: var(--v-ink); font-weight: 900; margin-right: 6px; }
+.i-vbox[data-v="yes"] .val::before { content: "✓"; }
+.i-vbox[data-v="no"] .val::before { content: "✗"; }
+.i-vbox[data-v="barely"] .val::before { content: "~"; }
+.v-mark {
+  display: inline-block; margin-left: 9px; padding: 0 4px; vertical-align: 1px;
+  font-family: var(--font-display); font-stretch: 125%; font-weight: 800; font-size: 10px; line-height: 14px;
+  letter-spacing: .06em; text-transform: uppercase; white-space: nowrap;
+  color: var(--v-ink); border: 1.5px solid currentColor; transform: rotate(-3deg); mix-blend-mode: multiply;
+}
+
+/* ==========================================================================
+   LEFTOVERS ON THE MAT (desk.js) — screws, nuts and washers either side of
+   the paper, bumped about by the mouse. Under the paper and the tabs.
+   ========================================================================== */
+.desk-bits { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+@media print { .desk-bits { display: none; } }
+
+/* ==========================================================================
+   ENTRY ROUTE — five plain boxes under every entry: « first, ‹ previous,
+   random, next ›, latest », through every entry, not one division. One that
+   leads nowhere is greyed out and stays grey under the pointer.
+   ========================================================================== */
+.i-route.i-route5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.i-route5 > a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; padding: 10px 6px; }
+.i-route5 > a + a { text-align: center; }
+.i-route5 > .go-rand { cursor: pointer; }
+.i-route5 .swirl { display: block; width: 24px; height: 24px; }
+.i-route5 .swirl svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.i-route5 > .go-rand:hover .swirl, .i-route5 > .go-rand:focus-visible .swirl { animation: swirl 1.6s linear infinite; }
+@keyframes swirl { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .i-route5 > .go-rand:hover .swirl { animation-duration: 6s; } }
+body.indie .i-route > a.none:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); cursor: default; }
+@media (max-width: 719px) {
+  .i-route.i-route5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .i-route5 > .go-next { border-left: 0; }
+  .i-route5 > :is(.go-next, .go-latest) { border-top: 1px solid var(--ink); }
+}

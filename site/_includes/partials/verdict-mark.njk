@@ -1,0 +1,2 @@
+{#- the small stamp after a title in the lists. Expects r. -#}
+{%- if r.verdict %}<span class="v-mark" data-v="{{ r.verdict.key }}" title="Verdict: {{ r.verdict.word }}">{{ r.verdict.tiny }}</span>{% endif -%}

@@ -1,0 +1,62 @@
+---
+pagination:
+  data: collections.register
+  size: 15
+  alias: rows
+  generatePageOnEmptyData: true
+permalink: "/entries/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber + 1 }}/{% endif %}"
+---
+{#- The register: everything on file, newest first, one sheet per page. -#}
+{%- extends "layouts/base.njk" -%}
+{%- set p = pagination.pageNumber + 1 -%}
+{%- set n = pagination.pages.length -%}
+{%- set total = collections.register.length -%}
+{%- set first = pagination.pageNumber * pagination.size + 1 -%}
+{%- set pageTitle = "Entries" + (", sheet " + p if p > 1 else "") + " · " + site.title -%}
+{%- set bodyDoc = "WR-002" -%}
+{%- set current = "entries" -%}
+{%- set barcode = "WR002REGISTER" -%}
+{%- set pgText = p + "/" + n -%}
+
+{%- block fields %}
+        <div class="i-fields">
+          <div><div class="label">Doc. No.</div><div class="val">WR-002</div></div>
+          <div><div class="label">Register</div><div class="val">All entries</div></div>
+          <div><div class="label">Sheet</div><div class="val">{{ p }} of {{ n }}</div></div>
+        </div>
+{%- endblock %}
+
+{%- block flow %}
+            <h1 class="i-title" style="font-size:32px">Entries</h1>
+            <p class="i-meta">everything on file, newest first · <b>{% if total %}entries {{ first }} to {{ first + rows.length - 1 }} of {{ total }}{% else %}none yet{% endif %}</b></p>
+
+            <ul class="i-docs i-register">
+            {%- for r in rows %}
+              {% include "partials/register-row.njk" %}
+            {%- else %}
+              <li class="none"><span></span><span>nothing on file yet</span><span></span></li>
+            {%- endfor %}
+            </ul>
+
+            <div class="i-endmatter">
+              <nav class="i-route" aria-label="More entries">
+              {%- set newer = pagination.pages[pagination.pageNumber - 1] if p > 1 else null %}
+              {%- set older = pagination.pages[pagination.pageNumber + 1] if p < n else null %}
+              {%- if newer %}
+                <a href="{{ pagination.href.previous }}" rel="prev"><span class="label">◂ Newer</span><span class="no">sheet {{ p - 1 }} of {{ n }}</span><span class="t">{{ newer[0].date | ymd }} to {{ (newer | last).date | ymd }}</span></a>
+              {%- else %}
+                <a class="none" aria-disabled="true"><span class="label">◂ Newer</span><span class="no">nothing newer on file</span><span class="t">this is the latest</span></a>
+              {%- endif %}
+              {%- if older %}
+                <a href="{{ pagination.href.next }}" rel="next"><span class="label">Older ▸</span><span class="no">sheet {{ p + 1 }} of {{ n }}</span><span class="t">{{ older[0].date | ymd }}{% if older.length > 1 %} to {{ (older | last).date | ymd }}{% endif %}</span></a>
+              {%- else %}
+                <a class="none" aria-disabled="true"><span class="label">Older ▸</span><span class="no">nothing older on file</span><span class="t">that's the first one</span></a>
+              {%- endif %}
+              </nav>
+            </div>
+{%- endblock %}
+
+{%- block foot %}
+            <p class="label"><b>Form WR-002</b> · Rev. 12/26 · <a href="{{ site.links.rss }}">RSS</a></p>
+            <p class="label">Submit all feedback to <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+{%- endblock %}

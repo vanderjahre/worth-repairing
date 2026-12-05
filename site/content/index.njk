@@ -1,0 +1,64 @@
+---
+permalink: /
+---
+{#- The front page: summary, the latest entries, about. One sheet. -#}
+{%- extends "layouts/base.njk" -%}
+{%- set rows = collections.register -%}
+{%- set latest = rows[0].date if rows.length else page.date -%}
+{%- set bodyDoc = "WR-000" -%}
+{%- set ear = false -%}
+{%- set flowTag = "div" -%}
+
+{%- block fields %}
+        <div class="i-fields">
+          <div><div class="label">Doc. No.</div><div class="val">WR-000</div></div>
+          <div><div class="label">Date</div><div class="val">{{ latest | ymd }}</div></div>
+          <div><div class="label">By</div><div class="val">{{ site.author }}</div></div>
+        </div>
+{%- endblock %}
+
+{%- block flow %}
+            <section class="i-hero">
+              <div class="i-hero-text">
+                <h1 class="i-title">worth repairing<span class="dot">.</span></h1>
+                <p class="i-lede">Notes, repairs and odd projects from one person, filed under whichever <span data-mark="underline" data-mark-note="ha">imaginary department</span> they belong to. Departments open and close with the seasons.</p>
+                <p class="i-small">Updated {{ latest | ymd }} · {{ rows.length }} things on file · <a href="{{ site.links.rss }}">RSS</a></p>
+              </div>
+              <figure class="i-orbit" aria-hidden="true">
+                <canvas></canvas>
+                <figcaption class="label">fig. 1 · one body, in orbit</figcaption>
+              </figure>
+            </section>
+
+            <h2 id="writing">Latest entries</h2>
+            <ul class="i-docs">
+            {%- for r in rows | head(site.latest) %}
+              {%- set t %}{% if r.mark %}<span data-mark="underline" data-mark-note="{{ r.mark }}">{{ r.title }}</span>{% else %}{{ r.title }}{% endif %}{% endset %}
+              {%- if r.demo %}
+              <li><span class="d">{{ r.date | ymd }}</span><span><a href="{{ r.url }}" data-demo>{{ t | safe }}</a><span class="demo-tag">[ interactive demo ]</span></span><span class="c" data-division="{{ r.division }}">{{ r.division | upper }}</span></li>
+              {%- else %}
+              <li><span class="d">{{ r.date | ymd }}</span><span>{% if r.url %}<a href="{{ r.url }}">{{ t | safe }}</a>{% else %}<a>{{ t | safe }}</a>{% endif %}</span><span class="c" data-division="{{ r.division }}">{{ r.division | upper }}</span></li>
+              {%- endif %}
+            {%- else %}
+              <li class="none"><span></span><span>nothing on file yet</span><span></span></li>
+            {%- endfor %}
+            </ul>
+            <p class="i-more"><a href="{{ site.links.entries }}">More entries ▸</a></p>
+
+
+            <h2 id="about">About</h2>
+            <section class="i-about">
+              <figure class="i-portrait">
+                <img src="/assets/profile-halftone.png" width="640" height="684" alt="Portrait of the operator, printed as a coarse halftone">
+                <figcaption class="label">Fig. 2 · the operator</figcaption>
+              </figure>
+              <div class="i-about-text">
+                {%- set aboutText %}{% include "about.md" %}{% endset %}
+                {{ aboutText | md | safe }}
+              </div>
+            </section>
+{%- endblock %}
+
+{%- block scripts %}
+<script src="/assets/orbit.js"></script>
+{%- endblock %}

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The blyg · worth repairing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Archivo:wdth,wght@62..125,400..900&family=Reenie+Beanie&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/wr.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/indie.css">
+  <!-- blyg discovery (spec 0.4 §resolution): readers find the manifest from any page -->
+  <link rel="blyg" href="https://worthrepairing.com/blyg/">
+  <link rel="alternate" type="application/rss+xml" href="https://worthrepairing.com/blyg/feed.xml" title="worth repairing">
+  <link rel="blogroll" href="https://worthrepairing.com/blyg/blogroll.opml">
+  <link rel="webmention" href="https://worthrepairing.com/blyg/webmention">
+  <script src="assets/vt.js"></script>
+  <style>
+    /* ---- the blyg mockup: everything below is new, the rest is indie.css ---- */
+    .b-kind { justify-self: end; align-self: start; font-size: 11px; line-height: 1.2; padding: 1px 5px; border: 1px solid var(--ink); white-space: nowrap; letter-spacing: .04em; }
+    .b-kind.frag { border-style: dashed; color: var(--ink-soft); }
+    .b-items li { grid-template-columns: 112px 1fr auto 52px; }
+    .b-items .v { font-size: 12px; color: var(--ink-soft); margin-left: 8px; white-space: nowrap; }
+    .b-items .v b { color: var(--ink); font-weight: 400; border-bottom: 1px dotted var(--ink); }
+    .b-frag { border-left: 3px solid color-mix(in srgb, var(--ink) 30%, transparent); padding: 2px 0 2px 12px; font-size: 14.5px; line-height: 21px; max-width: 54ch; }
+    .b-frag p { margin: 0; }
+    .b-items li.wd { color: var(--ink-faint); }
+    .b-items li.wd .t { text-decoration: line-through; text-decoration-color: var(--red-pencil); }
+
+    .b-sub { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid var(--ink); margin: 6px 0 8px; font-size: 13px; }
+    .b-sub > div { padding: 6px 10px 8px; border-right: 1px solid var(--ink); min-width: 0; }
+    .b-sub > :last-child { border-right: 0; }
+    .b-sub code { font-family: "IBM Plex Mono", monospace; font-size: 12px; display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* ---- correspondence ---- */
+    .b-tray { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); margin: 22px 0 8px; display: flex; gap: 10px; align-items: center; }
+    .b-tray::after { content: ""; flex: 1; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 40%, transparent); }
+    .b-letter { border: 1.5px solid var(--ink); padding: 0 0 12px; margin: 0 0 16px; background: color-mix(in srgb, var(--paper) 80%, transparent); max-width: 640px; }
+    .b-letter .hd { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding: 5px 12px; font-size: 13px; }
+    .b-letter .hd .re { font-weight: 700; letter-spacing: .06em; }
+    .b-letter .hd .who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .b-letter .hd .dt { color: var(--ink-soft); }
+    .flow .b-letter > p { margin: 10px 14px 0; font-size: 15px; line-height: 22px; }
+    .blyg-transclusion { position: relative; margin: 14px 14px 4px 18px; padding: 12px 16px 10px; background: #f6f1e3; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 12%, transparent); transform: rotate(-.35deg); font-size: 14px; line-height: 21px; unicode-bidi: isolate; }
+    .blyg-transclusion::before { content: ""; position: absolute; top: -9px; left: 40%; width: 74px; height: 18px; background: rgba(226, 214, 170, .75); transform: rotate(2deg); }
+    .blyg-transclusion p { margin: 0; }
+    .blyg-transclusion .attr { display: block; margin-top: 8px; font-size: 11.5px; color: var(--ink-soft); letter-spacing: .03em; }
+    .blyg-partial { border-left: 4px double color-mix(in srgb, var(--ink) 45%, transparent); }
+    .b-stale { display: inline-block; font-family: "Reenie Beanie", cursive; font-size: 21px; line-height: 1; color: var(--red-pencil); transform: rotate(-3deg); margin: 6px 14px 0 auto; }
+    .b-letter .foot { display: flex; gap: 14px; margin: 8px 14px 0; font-size: 12px; color: var(--ink-soft); flex-wrap: wrap; }
+    .b-cited { margin: 12px 14px 2px 18px; padding: 8px 12px; border: 1px dashed var(--ink-soft); font-size: 13px; color: var(--ink-soft); }
+    .b-cited b { color: var(--ink); }
+
+    .b-in { list-style: none; margin: 0 0 6px; padding: 0; }
+    .b-in li { display: grid; grid-template-columns: 112px 1fr auto; gap: 12px; padding: 6px 0; line-height: 20px; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+    .b-in .d { color: var(--ink-soft); font-size: 14px; }
+    .b-in .what { display: block; font-size: 13px; color: var(--ink-soft); }
+    .b-in .rel { align-self: start; font-size: 11px; padding: 1px 5px; background: var(--ink); color: var(--paper); letter-spacing: .06em; text-transform: uppercase; }
+    .b-linked { font-size: 13.5px; color: var(--ink-soft); line-height: 22px; margin: 6px 0 0; }
+    .b-linked a { color: var(--ink); }
+    .b-roll { columns: 2; column-gap: 28px; list-style: none; padding: 0; margin: 0 0 6px; font-size: 14px; line-height: 24px; }
+    .b-roll li::before { content: "□ "; color: var(--ink-soft); }
+    .b-rule { font-size: 12.5px; color: var(--ink-soft); border-top: 1px solid var(--ink); padding-top: 6px; margin-top: 18px; max-width: 64ch; }
+
+    /* ---- one entry, three ways ---- */
+    .b-switch { display: flex; border: 2px solid var(--ink); margin: 4px 0 0; width: max-content; max-width: 100%; }
+    .b-switch button { all: unset; cursor: pointer; padding: 6px 14px; font-size: 13px; border-right: 1.5px solid var(--ink); }
+    .b-switch button:last-child { border-right: 0; }
+    .b-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .b-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .b-views { display: grid; border: 2px solid var(--ink); margin: 0 0 14px; }
+    .b-switch { border-bottom: 0; }
+    .b-reader a, .b-rss a { all: revert; color: #2457c5; text-decoration-color: currentColor !important; text-decoration-thickness: auto !important; text-underline-offset: auto !important; }
+    .b-view { grid-area: 1 / 1; padding: 16px 18px 18px; visibility: hidden; }
+    .b-view.on { visibility: visible; }
+    .b-why { font-size: 13px; color: var(--ink-soft); margin: 0 0 12px; }
+    .b-why b { color: var(--ink); }
+
+    /* the live version, on this site */
+    .b-live h3 { font-size: 22px; margin: 0 0 6px; }
+    .b-pair { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+    .b-anvil svg { width: 100%; height: auto; display: block; }
+    .b-anvil .body { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+    .b-anvil .pt circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.6; transition: fill .15s; }
+    .b-anvil .pt text { font: 700 12px "Courier Prime", monospace; text-anchor: middle; dominant-baseline: central; fill: var(--ink); pointer-events: none; }
+    .b-live .b-anvil .pt { cursor: pointer; }
+    .b-live .b-anvil .pt.on circle { fill: var(--accent); }
+    .b-parts { width: 100%; font-size: 13px; border-collapse: collapse; }
+    .b-parts td { padding: 2px 6px 2px 0; border-bottom: 1px dashed color-mix(in srgb, var(--ink) 30%, transparent); }
+    .b-parts tr.on td { background: var(--hi, #f3e27a); }
+    .b-figcap { font-size: 12.5px; color: var(--ink-soft); margin: 4px 0 12px; }
+    .b-spark { position: relative; height: 110px; background: #393d38; border: 1.5px solid var(--ink); }
+    .b-spark canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+    .b-spark span { position: absolute; left: 10px; bottom: 7px; font: 11px "IBM Plex Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: rgba(236, 230, 214, .6); pointer-events: none; }
+
+    /* a generic blyg reader (made up: not anyone's product) */
+    .b-reader { background: #fff; color: #222; border: 1px solid #cfcfcf; border-radius: 8px; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+    .b-reader .chrome { display: flex; gap: 10px; align-items: center; padding: 8px 12px; background: #f1f2f4; border-bottom: 1px solid #ddd; font-size: 12px; color: #666; }
+    .b-reader .chrome b { color: #222; }
+    .b-reader .chrome .pill { margin-left: auto; background: #e3e6ea; border-radius: 99px; padding: 1px 9px; }
+    .b-reader .art { padding: 14px 20px 18px; }
+    .b-reader h3 { font-size: 21px; margin: 0 0 8px; font-weight: 650; }
+    .b-reader p { margin: 0 0 10px; }
+    .b-reader figure { margin: 6px 0 4px; }
+    .b-reader .figs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .b-reader .sparkstill { height: auto !important; aspect-ratio: 304 / 172; }
+    .b-reader figure .still { max-width: 320px; background: #f6f3ea; border: 1px solid #e3e0d6; padding: 6px; }
+    .b-reader figcaption { font-size: 13px; color: #666; margin-top: 4px; }
+    .b-reader a { color: #2457c5; }
+    .b-reader .sparkstill { height: 70px; max-width: 320px; border-radius: 4px; background: radial-gradient(circle at 30% 60%, #ffd27a 0 2px, transparent 3px), radial-gradient(circle at 36% 50%, #ff9d4a 0 1.5px, transparent 2.5px), radial-gradient(circle at 44% 40%, #ffcf6b 0 1.5px, transparent 2.5px), radial-gradient(circle at 52% 45%, #ff8a3d 0 1px, transparent 2px), radial-gradient(circle at 25% 70%, #ffe7a8 0 3px, transparent 6px), #393d38; }
+    .b-rss { background: #fbfbf8; color: #111; border: 1px solid #bbb; font: 15px/1.5 Georgia, "Times New Roman", serif; }
+    .b-rss .chrome { padding: 6px 12px; border-bottom: 1px solid #bbb; font: 12px system-ui, sans-serif; color: #555; background: #eceae3; }
+    .b-rss .art { padding: 12px 18px 16px; }
+    .b-rss h3 { font-size: 18px; margin: 0 0 2px; }
+    .b-rss .when { font: 12px system-ui, sans-serif; color: #777; margin: 0 0 10px; }
+    .b-rss p { margin: 0 0 9px; }
+    .b-rss a { color: #00e; }
+    .b-rss img, .b-rss .still { max-width: 100%; }
+
+    .b-wire { font-size: 13.5px; line-height: 20px; max-width: 64ch; }
+    .b-wire li { margin-bottom: 6px; }
+    @media (max-width: 760px) {
+      .b-pair { grid-template-columns: 1fr; }
+      .b-sub { grid-template-columns: 1fr 1fr; }
+      .b-sub > div:nth-child(2) { border-right: 0; }
+      .b-sub > div:nth-child(-n+2) { border-bottom: 1px solid var(--ink); }
+      .b-roll { columns: 1; }
+      .b-items li { grid-template-columns: 1fr auto; }
+      .b-items .d { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<!-- The blyg front: my things first, correspondence second, then how an
+     interactive entry travels (live here, a still + link everywhere else). -->
+<body class="indie" data-division="hq" data-doc="WR-010-indie">
+
+<main class="pile-wrap">
+  <div class="pile unpaged">
+    <section class="sheet">
+      <div class="sheet-inner">
+        <div class="grime" aria-hidden="true"><i class="crease"></i></div>
+
+        <header class="i-head">
+          <a class="brand" href="indie.html" aria-label="Worth Repairing, home">
+            <span class="brand-mark"></span>worth repairing
+          </a>
+          <nav aria-label="Primary">
+            <a href="indie.html#divisions">divisions</a>
+            <a href="indie-entries.html">entries</a>
+            <a href="indie-blyg.html" aria-current="page">blyg</a>
+            <a href="indie.html#about">about</a>
+            <a href="indie-contact.html">write in</a>
+          </nav>
+        </header>
+        <div class="i-fields">
+          <div><div class="label">Doc. No.</div><div class="val">WR-010</div></div>
+          <div><div class="label">Origin</div><div class="val">worthrepairing.com/blyg/</div></div>
+          <div><div class="label">Protocol</div><div class="val">blyg 0.4 · L2</div></div>
+        </div>
+
+        <div class="grid-paper">
+          <div class="flow">
+
+            <h1 class="i-title" style="font-size:40px">the blyg<span class="dot">.</span></h1>
+            <p class="i-lede">Everything on file here, as <span data-mark="underline" data-mark-note="threads = the write-ups">threads</span> and short <span data-mark="underline" data-mark-note="shop-log scraps">fragments</span>, plus the letters that go back and forth with other benches. Follow it from any blyg reader, or plain RSS.</p>
+
+            <div class="b-sub">
+              <div><span class="label">Paste into a reader</span><code>worthrepairing.com</code></div>
+              <div><span class="label">Feed</span><code>/blyg/feed.xml</code></div>
+              <div><span class="label">Manifest</span><code>/blyg/blyg.json</code></div>
+              <div><span class="label">Reading list</span><code>/blyg/blogroll.opml</code></div>
+            </div>
+            <p class="i-small">Updated 2026.12.05 · newest first · each version is its own line in the feed</p>
+
+            <h2 id="bench">On the bench</h2>
+            <ul class="i-docs b-items">
+              <li><span class="d">2026.12.05</span><div class="b-frag"><p>Box of 6203 bearings came in. Ordered ten, got twelve. Eleven left after the grinder. If your grinder screams, <a href="indie-contact.html">write in</a>.</p></div><span class="b-kind frag">fragment</span><span class="c" data-division="rmd">RMD</span></li>
+              <li><span class="d">2026.12.03</span><span class="t"><a href="indie-report.html"><span data-mark="underline" data-mark-note="favourite">Restoring a London-pattern anvil</span></a><span class="v">v<b title="v2 is pinned: that version stays fetchable forever">3</b> · pinned v2</span></span><span class="b-kind">thread</span><span class="c" data-division="amr">AMR</span></li>
+              <li><span class="d">2026.12.01</span><div class="b-frag"><p>Rebound test idea: film the bearing at 240 fps instead of eyeballing it against a rule. Probably overkill. Doing it anyway.</p></div><span class="b-kind frag">fragment</span><span class="c" data-division="amr">AMR</span></li>
+              <li><span class="d">2026.11.26</span><span class="t"><a href="demo.html" data-demo>Spark field</a><span class="demo-tag">[ interactive ]</span></span><span class="b-kind">thread</span><span class="c" data-division="amr">AMR</span></li>
+              <li><span class="d">2026.11.18</span><span class="t"><a href="#">On keeping tools you no longer use</a><span class="v">v2</span></span><span class="b-kind">thread</span><span class="c" data-division="rcd">RCD</span></li>
+              <li class="wd"><span class="d">2026.11.14</span><span class="t">withdrawn<span class="v">v2 · was a fragment</span></span><span class="b-kind frag">withdrawn</span><span class="c" data-division="tnr">TNR</span></li>
+              <li><span class="d">2026.11.09</span><span class="t"><a href="#">Felt pincushion hedgehogs</a></span><span class="b-kind">thread</span><span class="c" data-division="tnr">TNR</span></li>
+              <li><span class="d">2026.10.30</span><span class="t"><a href="indie-entry.html">Bench grinder: bearings and a rewire</a><span class="v">v4</span></span><span class="b-kind">thread</span><span class="c" data-division="rmd">RMD</span></li>
+            </ul>
+            <p class="i-more"><a href="indie-entries.html">Everything on file ▸</a></p>
+
+            <!-- ============ correspondence ============ -->
+            <h2 id="correspondence" data-page-break>Correspondence</h2>
+            <p class="i-meta">Letters between benches. Out: things I wrote <b>in answer to</b> someone else's item (stubs). In: replies to mine that I've checked and chosen to show. No counts, on purpose.</p>
+
+            <div class="b-tray">Out · carbon copies</div>
+
+            <article class="b-letter">
+              <div class="hd"><span class="re">RE:</span><span class="who">hammerandtong.example/blyg/ · their v4</span><span class="dt">2026.12.04</span></div>
+              <blockquote class="blyg-transclusion blyg-partial" data-blyg-origin="https://hammerandtong.example/blyg/" data-blyg-id="3pq8vz0k7hd2mx5ta9cw1ney6r" data-blyg-version="4">
+                <p>Never grind an anvil face. If it's swayed, live with the sway.</p>
+                <span class="attr">my snapshot of hammerandtong.example, v4 · a selection</span>
+              </blockquote>
+              <p>Mostly agree, and I said as much in the anvil write-up. The one exception I'd make is a face that's already delaminating at the edge: dressing a loose lip back to sound steel is better than letting it chip off under a hammer.</p>
+              <div class="foot"><span>stub · thread v1</span><a href="#">open my copy ▸</a><span class="b-stale">they've revised since: now v6</span></div>
+            </article>
+
+            <article class="b-letter">
+              <div class="hd"><span class="re">RE:</span><span class="who">a web page · oldtoolsforum.example</span><span class="dt">2026.11.20</span></div>
+              <div class="b-cited"><b>Cited:</b> "6203 vs 6203-2RS on small grinders", Oldtools forum. <i>My caption, not their words</i> · retrieved 2026.11.20</div>
+              <p>Following up on the shielded-vs-sealed question. I went with sealed (2RS) on both sides. Two weeks of use later it's quieter than the day I finished it, and no grease on the wheel guard.</p>
+              <div class="foot"><span>stub of a plain page · thread v2</span><a href="#">open my copy ▸</a></div>
+            </article>
+
+            <div class="b-tray">In · replies I've kept</div>
+            <ul class="b-in">
+              <li><span class="d">2026.12.04</span><span><a href="#">slowshop.example</a> wrote back about <a href="indie-report.html">the anvil</a><span class="what">checked against their item document · it lives on their site, not mine</span></span><span class="rel">stub</span></li>
+              <li><span class="d">2026.11.29</span><span><a href="#">ironmonger.example</a> quoted <a href="#">On keeping tools you no longer use</a><span class="what">a paragraph, in a thread of their own about inheriting a toolbox</span></span><span class="rel">quote</span></li>
+              <li><span class="d">2026.11.02</span><span><a href="#">feltwork.example</a> forked <a href="#">Felt pincushion hedgehogs</a> v1 <span data-mark="circle" data-mark-note="theirs has ears!">(a pinned copy)</span><span class="what">their version, with ears</span></span><span class="rel">fork</span></li>
+            </ul>
+            <p class="b-linked"><b>Linked from</b> (passing mentions, not replies): <a href="#">benchnotes.example</a>, <a href="#">dustcollector.example</a>, <a href="#">rustbelt.example</a></p>
+
+            <div class="b-tray">On my desk · what I read</div>
+            <ul class="b-roll">
+              <li><a href="#">hammerandtong.example</a></li>
+              <li><a href="#">slowshop.example</a></li>
+              <li><a href="#">ironmonger.example</a></li>
+              <li><a href="#">feltwork.example</a></li>
+              <li><a href="#">benchnotes.example</a></li>
+              <li><a href="#">a plain RSS feed or two</a></li>
+            </ul>
+            <p class="b-rule">Quotes are my snapshot of the other bench at the version shown. Their words, their site: follow the link for the current one. Replies show up here only after I've checked them and picked them; nothing is copied in.</p>
+
+            <!-- ============ how an entry travels ============ -->
+            <h2 id="travels" data-page-break>One entry, three ways</h2>
+            <p class="i-meta">The anvil write-up and the spark field, as they arrive in each place. Interactive bits only run <b>here</b>. Everywhere else gets a still and a link back.</p>
+
+            <div class="b-demo">
+            <div class="b-switch" role="group" aria-label="View as">
+              <button type="button" aria-pressed="true" data-view="site">on worthrepairing.com</button>
+              <button type="button" aria-pressed="false" data-view="reader">in a blyg reader</button>
+              <button type="button" aria-pressed="false" data-view="rss">in a feed reader</button>
+            </div>
+            <div class="b-views">
+
+              <div class="b-view b-live on" data-pane="site">
+                <p class="b-why"><b>On my site:</b> built from my own source, with the toys, scribbles, grime and verdict stamp. Hover a number.</p>
+                <h3>Restoring a London-pattern anvil</h3>
+                <div class="b-pair">
+                  <figure class="b-anvil" style="margin:0" data-anvil></figure>
+                  <table class="b-parts" data-parts>
+                    <tr data-n="1"><td>1</td><td>horn</td><td>fine</td></tr>
+                    <tr data-n="2"><td>2</td><td>table</td><td>chipped edge</td></tr>
+                    <tr data-n="3"><td>3</td><td>face plate</td><td>a little sway</td></tr>
+                    <tr data-n="4"><td>4</td><td>hardy hole</td><td>packed with scale</td></tr>
+                    <tr data-n="5"><td>5</td><td>pritchel</td><td>clear</td></tr>
+                    <tr data-n="6"><td>6</td><td>feet</td><td>one cracked</td></tr>
+                  </table>
+                </div>
+                <p class="b-figcap">fig. 1 · side view, not to scale. Hover a number.</p>
+                <div class="b-spark"><canvas data-spark></canvas><span>spark field · move to grind</span></div>
+              </div>
+
+              <div class="b-view" data-pane="reader">
+                <p class="b-why"><b>In a blyg reader:</b> the item's <code>content_html</code>, sanitised. No scripts survive, so the figure is a still with a link back. The title is the first line of the text: blyg items have no title field.</p>
+                <div class="b-reader">
+                  <div class="chrome"><b>worthrepairing.com</b> · Dec 3 · thread · v3<span class="pill">updated</span></div>
+                  <div class="art">
+                    <h3>Restoring a London-pattern anvil</h3>
+                    <p>A 120 lb anvil from a barn, cleaned up and put back to work without grinding the face. Rebound went from about 55% to 72%.</p>
+                    <div class="figs"><figure>
+                      <div class="still" data-anvil-still></div>
+                      <figcaption>fig. 1 · side view, not to scale. <a href="#">Hover the numbers on worthrepairing.com ↗</a></figcaption>
+                    </figure>
+                    <figure>
+                      <div class="sparkstill" role="img" aria-label="Still of sparks off a grinder"></div>
+                      <figcaption>Spark field, a toy you move the mouse through. <a href="#">Try it on worthrepairing.com ↗</a></figcaption>
+                    </figure></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="b-view" data-pane="rss">
+                <p class="b-why"><b>In a plain feed reader:</b> the same HTML in the RSS <code>description</code>, with even less styling. Still readable, still a way back.</p>
+                <div class="b-rss">
+                  <div class="chrome">worth repairing · feed.xml</div>
+                  <div class="art">
+                    <h3>Restoring a London-pattern anvil — A 120 lb anvil from a barn…</h3>
+                    <p class="when">Thu, 03 Dec 2026 · OP-01</p>
+                    <p>A 120 lb anvil from a barn, cleaned up and put back to work without grinding the face. Rebound went from about 55% to 72%.</p>
+                    <div class="still" data-anvil-still style="max-width:360px"></div>
+                    <p><small>fig. 1 · side view, not to scale. <a href="#">Hover the numbers on worthrepairing.com ↗</a></small></p>
+                    <p><small>[spark still] <a href="#">Try the spark field on worthrepairing.com ↗</a></small></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+
+            <h3 style="margin:18px 0 6px">How the still gets there</h3>
+            <ol class="b-wire">
+              <li>Every toy in an entry gets a <b>fallback</b> when the site builds: a picture of it, plus a line linking to the entry's page here. That fallback is what goes into the blyg's <code>content_md</code> and <code>content_html</code>, and the feed.</li>
+              <li>My own page is built from the same source, with the toy marked so the scripts swap the picture for the live version. Readers drop scripts, so they keep the picture and the link.</li>
+              <li>If someone quotes my entry in their thread, they bake a snapshot of that same fallback, so the link back goes with the quote.</li>
+              <li>A demo that's nothing <i>but</i> the toy (spark field) still goes out as a thread: a still, two lines saying what it is, and the link.</li>
+            </ol>
+            <p class="i-end">— end of file —</p>
+
+          </div>
+        </div>
+
+        <footer class="sheet-foot">
+          <div>
+            <p class="label"><b>Form WR-010</b> · Rev. 12/26</p>
+            <p class="label">Uncontrolled copy when printed · <a href="#">RSS</a> · <a href="#">blyg.json</a></p>
+          </div>
+          <span></span>
+          <span class="barcode" data-barcode="WRBLYG004"></span>
+          <span class="pg" data-f="pg">1/1</span>
+        </footer>
+      </div>
+    </section>
+  </div>
+
+  <nav class="tabs" aria-label="Divisions">
+    <a class="tab" href="indie-division.html?d=rmd" data-division="rmd" title="Reconstructive Maintenance Division"><span class="insignia" data-insignia="rmd"></span><span>RMD</span></a>
+    <a class="tab" href="indie-division.html?d=amr" data-division="amr" title="Applied Matter Research"><span class="insignia" data-insignia="amr"></span><span>AMR</span></a>
+    <a class="tab" href="indie-division.html?d=sfd" data-division="sfd" title="Synthetic Folklore Division"><span class="insignia" data-insignia="sfd"></span><span>SFD</span></a>
+    <a class="tab" href="indie-division.html?d=tnr" data-division="tnr" title="Tactile Novelty Research"><span class="insignia" data-insignia="tnr"></span><span>TNR</span></a>
+    <a class="tab" href="indie-division.html?d=rcd" data-division="rcd" title="Residual Calibration Division"><span class="insignia" data-insignia="rcd"></span><span>RCD</span></a>
+  </nav>
+</main>
+
+<aside class="i-ctl" aria-label="Page controls">
+  <label>grime <input type="range" min="0" max="1" step="0.01" data-grime-input aria-label="Grime"></label>
+  <span id="cond-word">field worn</span>
+  <label><input type="checkbox" data-marg-toggle> show my scribbles</label>
+</aside>
+
+<script>
+/* blyg mockup toys. Delegated, because paper.js moves blocks between sheets. */
+(() => {
+  const PTS = [[34, 58, 1], [118, 52, 2], [196, 40, 3], [258, 40, 4], [232, 40, 5], [150, 156, 6]];
+  const body = `<path class="body" d="M14 52 Q40 40 96 46 L104 46 L104 58 L120 58 L120 40 L290 40 L290 72 L262 72 Q232 76 214 100 L214 132 L244 146 L244 160 L66 160 L66 146 L96 132 L96 100 Q78 74 40 66 Q20 62 14 52 Z"/>`;
+  const svg = (live) => `<svg viewBox="0 0 304 172" role="img" aria-label="Side view of an anvil, parts numbered">${body}${PTS.map(([x, y, n]) => `<g class="pt" data-n="${n}"><circle cx="${x}" cy="${y - 14}" r="10"/><text x="${x}" y="${y - 14}">${n}</text></g>`).join("")}</svg>`;
+  const fill = () => {
+    document.querySelectorAll("[data-anvil]").forEach((f) => { if (!f.firstChild) f.innerHTML = svg(true); });
+    document.querySelectorAll("[data-anvil-still]").forEach((f) => { if (!f.firstChild) f.innerHTML = svg(false).replace('class="body"', 'style="fill:none;stroke:#333;stroke-width:2.2"').replaceAll('<circle', '<circle style="fill:#fff;stroke:#333"').replaceAll("<text", '<text style="font:700 12px monospace;text-anchor:middle;dominant-baseline:central"'); });
+  };
+  fill();
+  const hl = (n) => {
+    document.querySelectorAll(".b-live .pt, .b-live [data-parts] tr").forEach((el) => el.classList.toggle("on", el.dataset.n === n));
+  };
+  document.addEventListener("pointerover", (e) => {
+    const t = e.target.closest(".b-live .pt, .b-live [data-parts] tr");
+    hl(t ? t.dataset.n : null);
+  });
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".b-switch button");
+    if (!b) return;
+    b.parentElement.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    document.querySelectorAll(".b-view").forEach((p) => p.classList.toggle("on", p.dataset.pane === b.dataset.view));
+  });
+
+  // spark field, small: sparks fly off wherever the pointer is
+  const sparks = [];
+  let cv = null, ctx = null, last = 0;
+  document.addEventListener("pointermove", (e) => {
+    const c = e.target.closest("[data-spark]");
+    if (!c) return;
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    for (let i = 0; i < 4; i++) sparks.push({ x, y, vx: (Math.random() - .3) * 5, vy: -Math.random() * 4 - 1, life: 1 });
+  });
+  const tick = (t) => {
+    const c = document.querySelector("[data-spark]");
+    if (c) {
+      if (c !== cv) { cv = c; ctx = c.getContext("2d"); }
+      const w = c.clientWidth, h = c.clientHeight;
+      if (c.width !== w) { c.width = w; c.height = h; }
+      ctx.clearRect(0, 0, w, h);
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.vy += .18; s.x += s.vx; s.y += s.vy; s.life -= .018;
+        if (s.y > h - 2) { s.y = h - 2; s.vy *= -.45; s.vx *= .7; }
+        if (s.life <= 0) { sparks.splice(i, 1); continue; }
+        ctx.strokeStyle = `rgba(255,${150 + 90 * s.life | 0},${60 * s.life | 0},${s.life})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 2, s.y - s.vy * 2); ctx.stroke();
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
+</script>
+<script src="assets/paper.js" data-toys="assets/toys.js"></script>
+<script src="assets/transit.js"></script>
+</body>
+</html>

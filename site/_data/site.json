@@ -1,0 +1,18 @@
+{
+  "title": "worth repairing",
+  "url": "https://worthrepairing.com",
+  "description": "Notes, repairs and odd projects from one person, filed under whichever imaginary department they belong to.",
+  "author": "OP-01",
+  "email": "vanderjahre@gmail.com",
+  "placeholders": false,
+  "perRegister": 15,
+  "perDivision": 8,
+  "latest": 5,
+  "links": {
+    "home": "/",
+    "entries": "/entries/",
+    "about": "/#about",
+    "division": "/divisions/",
+    "rss": "/feed.xml"
+  }
+}
