@@ -1,11 +1,3 @@
-# the raw portrait photos stay on this machine; the site uses the halftone
-mockup/ProfilePicture.jpg
-mockup/IMG_6941~2.JPG
-mockup/portrait-compare.png
 node_modules/
-# reference scans from other people's manuals: for looking at, not for publishing
-inspiration/
-# the original sample entries, kept as writing examples; not part of the site
-sample-entries/
 # local editor / assistant settings
 .claude/
