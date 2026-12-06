@@ -1,3 +1,5 @@
-Placeholder: a short, plain paragraph about [who runs this place]{underline="hi :)"}. One person, many divisions, no marketing department. Corrections to [{{ site.email }}](mailto:{{ site.email }}).
+These documents provide a place where maintenance and repair take center stage. **Maintenance** is a ritual that primes the pump for internal reflection. But **Repair** is a story of creative improvisation. Both require interfacing with the world as it is, not as it should be. 
 
-Placeholder: a second paragraph, about the workshop and what tends to end up on the bench. Most of it gets fixed. Some of it gets written up.
+In an unlikely blend of Heidegger and Duchamp, perhaps this exhibit is all **readymade-to-hand**. But what do I know, I'm just the jagoff who writes the reports. Creative ventures and internal reflections will follow.
+
+Don't take any of this as advice. I'm an apprentice in the trade of life.

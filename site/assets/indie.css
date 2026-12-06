@@ -832,3 +832,12 @@ body.indie .i-route > a.none:hover { background: color-mix(in srgb, var(--ink) 1
   body.indie .i-hero .i-title { font-size: clamp(22px, 7.4vw, 32px); }
   body.indie .sheet-foot > span:empty { display: none; }
 }
+
+/* the signature under About: DG, from a photo of the real one, in orange
+   ballpoint, bottom right */
+.i-sig { grid-column: 1 / -1; margin: 2px 0 0; text-align: right; line-height: 0; }
+.i-sig img { display: inline-block; width: 140px; height: auto; transform: rotate(-3deg); mix-blend-mode: multiply; }
+/* on paper it hangs in the space below About, so it never costs the index
+   its one sheet; on a phone it simply follows the text */
+.i-about { position: relative; }
+.pile:not(.unpaged) .i-sig { position: absolute; right: 4px; bottom: -54px; margin: 0; }

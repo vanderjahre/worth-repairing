@@ -413,7 +413,7 @@
       s.style.left = (e.clientX - r.left) / zz + "px";
       s.style.top = (e.clientY - r.top) / zz + "px";
       s.style.setProperty("--r", (-14 + Math.random() * 22).toFixed(1) + "deg");
-      s.innerHTML = `<span class="big">${words[i++ % words.length]}</span><span class="small">2026.12.03 · OP-01</span>`;
+      s.innerHTML = `<span class="big">${words[i++ % words.length]}</span><span class="small">2026.12.03 · DG</span>`;
       insp.appendChild(s);
       const all = $$(".stamp", insp);
       if (all.length > 8) all[0].remove();
