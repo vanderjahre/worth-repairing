@@ -4,29 +4,33 @@ permalink: /
 {#- The front page: summary, the latest entries, about. One sheet. -#}
 {%- extends "layouts/base.njk" -%}
 {%- set rows = collections.register -%}
-{%- set latest = rows[0].date if rows.length else page.date -%}
-{%- set bodyDoc = "WR-000" -%}
+{%- set latest = rows[0].date if rows.length else built -%}
+{%- set bodyDoc = "WR-001" -%}
 {%- set ear = false -%}
 {%- set flowTag = "div" -%}
+{%- set bodyClass = "i-index" -%}
+{#- rows short of site.latest: their room goes to the top section (indie.css) -#}
+{%- set shown = rows.length if rows.length < site.latest else site.latest -%}
+{%- if shown < 1 %}{% set shown = 1 %}{% endif -%}
 
 {%- block fields %}
         <div class="i-fields">
-          <div><div class="label">Doc. No.</div><div class="val">WR-000</div></div>
+          <div><div class="label">Doc. No.</div><div class="val">WR-001</div></div>
           <div><div class="label">Date</div><div class="val">{{ latest | ymd }}</div></div>
           <div><div class="label">By</div><div class="val">{{ site.author }}</div></div>
         </div>
 {%- endblock %}
 
 {%- block flow %}
-            <section class="i-hero">
+            <section class="i-hero" style="--spare: {{ site.latest - shown }}">
               <div class="i-hero-text">
                 <h1 class="i-title">worth repairing<span class="dot">.</span></h1>
-                <p class="i-lede">Notes, repairs and odd projects from one person, filed under whichever <span data-mark="underline" data-mark-note="ha">imaginary department</span> they belong to. Departments open and close with the seasons.</p>
-                <p class="i-small">Updated {{ latest | ymd }} · {{ rows.length }} things on file · <a href="{{ site.links.rss }}">RSS</a></p>
+                <p class="i-lede">A blog about creativity &amp; reflection through the lens of maintenance &amp; repair.</p>
+                <p class="i-small">Updated {{ latest | ymd }} · {{ rows.length }} docs on file · <a href="{{ site.links.rss }}">RSS</a></p>
               </div>
               <figure class="i-orbit" aria-hidden="true">
                 <canvas></canvas>
-                <figcaption class="label">fig. 1 · one body, in orbit</figcaption>
+                <figcaption class="label">fig. 1</figcaption>
               </figure>
             </section>
 
@@ -50,11 +54,11 @@ permalink: /
             <section class="i-about">
               <figure class="i-portrait">
                 <img src="/assets/profile-halftone.png" width="640" height="684" alt="Portrait of the operator, printed as a coarse halftone">
-                <figcaption class="label">Fig. 2 · the operator</figcaption>
+                <figcaption class="label">Fig. 2</figcaption>
               </figure>
               <div class="i-about-text">
                 {%- set aboutText %}{% include "about.md" %}{% endset %}
-                {{ aboutText | md | safe }}
+                {{ aboutText | md | nowidow | safe }}
               </div>
               {#- signed off in ballpoint, bottom right: the real thing, lifted from a photo and inked orange -#}
               <p class="i-sig"><img src="/assets/signature.png" width="490" height="228" alt="Signed DG"></p>

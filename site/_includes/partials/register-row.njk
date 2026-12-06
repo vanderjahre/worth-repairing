@@ -1,2 +1,2 @@
-{#- one row of the register (entries page and division pages). Expects r. -#}
+{#- one row of the register (the entries page). Expects r. -#}
 <li><span class="d">{{ r.date | ymd }}</span><span>{% if r.url %}<a href="{{ r.url }}"{% if r.demo %} data-demo{% endif %}>{{ r.title }}</a>{% else %}<a>{{ r.title }}</a>{% endif %}{% if not hideKind %}<span class="kind">{{ r.kind }}</span>{% endif %}</span><span class="c" data-division="{{ r.division }}">{{ r.division | upper }}</span></li>

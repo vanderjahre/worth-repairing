@@ -30,12 +30,8 @@ body.indie .sheet + .sheet::after {
   box-shadow: 0 -14px 30px -2px rgba(0,0,0,.55), 0 -34px 60px -12px rgba(0,0,0,.4), 0 22px 46px -8px rgba(0,0,0,.8);
 }
 
-/* divider tabs: longer, with a good length tucked under the paper, so the
-   sheet's random tilt and nudge never uncovers the root of a tab or buries
-   its face */
-body.indie .pile-wrap { grid-template-columns: auto 44px; }
-body.indie .tabs { margin-left: -30px; }
-body.indie .tab { width: 74px; padding-left: 34px; }
+/* no divider tabs any more: the paper sits alone in the middle of the desk */
+body.indie .pile-wrap { grid-template-columns: auto; }
 body.indie .grid-paper { padding: 12px 48px 24px; }
 
 /* header: one typed line and a rule */
@@ -61,7 +57,6 @@ body.indie .grid-paper { padding: 12px 48px 24px; }
 .i-fields .val { font-weight: 700; font-size: 15px; line-height: 20px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* last cell: the division this sheet belongs to; hover and the insignia turns */
 .i-fields > .i-div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px 8px 14px; min-width: 0; background: var(--accent); color: var(--on-accent); text-decoration: none; }
-body.indie .i-fields > a.i-div:hover { background: var(--accent); }
 .i-div .label { display: block; color: inherit; opacity: .8; }
 .i-div b { display: block; font-size: 24px; line-height: 24px; margin-top: 2px; letter-spacing: .04em; }
 .i-div .insignia { width: 34px; height: 34px; }
@@ -679,7 +674,7 @@ body.two-col .flow > .blank-fill { column-span: all; }
 .i-register + .i-endmatter { padding-top: 24px; }
 
 /* the index's way through to the rest of the register */
-.i-more { display: flex; justify-content: flex-end; margin: 6px 0 0; }
+body.indie .i-more { display: flex; justify-content: flex-end; margin: 6px 0 0; max-width: none; }
 .i-more a {
   font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none;
   border: 1.5px solid var(--ink); padding: 4px 12px;
@@ -713,7 +708,7 @@ body.indie .i-more a:hover { background: var(--ink); color: var(--paper); }
 .i-portrait { margin: 4px 0 0; }
 .i-portrait img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 .i-portrait figcaption { margin-top: 9px; }
-.i-about-text p { margin-top: 0; }
+body.indie .i-about-text p { margin-top: 0; margin-bottom: 11px; font-size: 13.5px; line-height: 20px; max-width: none; }
 @media (max-width: 719px) {
   .i-about { grid-template-columns: 1fr; }
   .i-portrait { max-width: 240px; }
@@ -820,15 +815,9 @@ body.indie .i-route > a.none:hover { background: color-mix(in srgb, var(--ink) 1
 .i-docs li.none > span:empty { display: none; }
 .i-docs li.none > span:not(:empty) { grid-column: 1 / -1; }
 
-/* phones: the divider tabs stay, a narrow strip down the right of the paper */
+/* phones */
 @media (max-width: 719px) {
-  body.indie .pile-wrap { grid-template-columns: minmax(0, 1fr) 30px; }
-  body.indie .tabs { display: flex; margin-left: -2px; top: 90px; gap: 5px; }
-  body.indie .tab { width: 32px; padding: 8px 0 10px 2px; gap: 6px; font-size: 10px; letter-spacing: .1em; }
-  body.indie .tab .insignia { width: 16px; height: 16px; }
-  body.indie .tab:hover { transform: translateX(3px); }
-  body.indie .tab[aria-current] { transform: translateX(5px); }
-  /* the paper is narrower beside the tabs: the one-line title scales to fit */
+  /* the one-line title scales to fit a narrow screen */
   body.indie .i-hero .i-title { font-size: clamp(22px, 7.4vw, 32px); }
   body.indie .sheet-foot > span:empty { display: none; }
 }
@@ -840,4 +829,19 @@ body.indie .i-route > a.none:hover { background: color-mix(in srgb, var(--ink) 1
 /* on paper it hangs in the space below About, so it never costs the index
    its one sheet; on a phone it simply follows the text */
 .i-about { position: relative; }
-.pile:not(.unpaged) .i-sig { position: absolute; right: 4px; bottom: -54px; margin: 0; }
+.pile:not(.unpaged) .i-sig { position: absolute; right: 4px; bottom: -40px; margin: 0; }
+
+/* the index fits six latest entries and About on one sheet: a smaller
+   fig. 1, slightly tighter rows and headings. With fewer entries the spare
+   room goes to the top section (--spare, rows missing from six, set in
+   index.njk), so the sheet never ends in a gap. */
+body.i-index .i-orbit { max-width: 176px; }
+body.i-index .i-docs li { padding: 3px 0; }
+body.i-index .flow > h2 { margin-top: 24px; }
+body.i-index .i-hero { margin-top: calc(4px + var(--spare, 0) * 14px); margin-bottom: calc(10px + var(--spare, 0) * 14px); }
+body.indie .i-about-text p { font-size: 13px; line-height: 19px; margin-bottom: 10px; }
+
+/* nicer paragraph endings where the browser can: it re-balances lines so a
+   paragraph doesn't end on a lone word (the about text also joins its last
+   two words, which works everywhere) */
+body.indie p { text-wrap: pretty; }

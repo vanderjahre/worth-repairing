@@ -11,7 +11,7 @@ eleventyExcludeFromCollections: true
   <id>{{ site.url }}/</id>
   <author><name>{{ site.author }}</name></author>
   {%- set newest = collections.entries | reverse %}
-  <updated>{{ (newest[0].date if newest.length else page.date) | dateToRfc3339 }}</updated>
+  <updated>{{ (newest[0].date if newest.length else built) | dateToRfc3339 }}</updated>
   {%- for e in newest %}
   {%- set url = e.url | absoluteUrl(site.url) %}
   <entry>

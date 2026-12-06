@@ -52,7 +52,7 @@ never removes old ones.
    ```
 3. Put photos, SVG plates and attachments in the same folder and refer to
    them by file name.
-4. Save. The index, the register, the division page and the feed all pick it
+4. Save. The index, the register and the feed all pick it
    up. Its document number is counted for you (`RMD-SR-0002`, and so on).
 
 A demo is an entry too: an `index.html` instead of `index.md`, with
@@ -81,15 +81,16 @@ All in `_data/`:
 - `site.json`:
   - `url`: the real address. The RSS feed uses it for absolute links.
   - `placeholders`: `true` mixes the mockup's dummy register rows
-    (`placeholders.json`, unlinked) into the index, register and division
-    pages so they look full. Set it to `false` once there are enough real
+    (`placeholders.json`, unlinked) into the index and register
+    so they look full. Set it to `false` once there are enough real
     entries.
-  - `perRegister`, `perDivision`, `latest`: rows per sheet. They are set to
+  - `perRegister`, `latest`: rows per sheet. They are set to
     what fits on one sheet; `perRegister` must also be changed in
     `content/register.njk`'s `size:` (front matter can't read data).
   - `links`: where the nav points.
-- `divisions.json`: the five divisions, their mandates, status, and the
-  handwritten note and doodle on their page.
+- `divisions.json`: the five divisions. There are no division pages or
+  tabs any more; an entry's `division:` only sets its colour, logo and
+  code in the header box and its tag in the lists.
 - `_includes/about.md`: the About text on the index.
 
 ## 5. Putting it online (GitHub Pages)
@@ -136,7 +137,6 @@ site/
   content/                    becomes the website
     index.njk                 /            the front page
     register.njk              /entries/    the register, 15 per sheet
-    division.njk              /divisions/<code>/  one per division, 8 per sheet
     404.njk                   /404.html    "not on file", for any missing address
     feed.njk                  /feed.xml    Atom feed of real entries
     entries/<date>-<slug>/    one folder per entry

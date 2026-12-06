@@ -5,7 +5,7 @@
       extras    anything after the pile
       scripts   page scripts, after paper.js
     Variables a page can set before its blocks:
-      pageTitle, bodyDivision (default "hq"), bodyDoc, grime, cols, current
+      pageTitle, bodyDivision (default "hq"), bodyDoc, formNo (default WR-000), grime, cols, current
       (which nav item is this page), ear (false on the index), flowTag (article | div), barcode -#}
 {%- set L = site.links -%}
 <!DOCTYPE html>
@@ -56,7 +56,7 @@
         <footer class="sheet-foot">
           <div>
 {%- block foot %}
-            <p class="label"><b>Form WR-001</b> · Rev. 12/26 · <a href="{{ L.rss }}">RSS</a></p>
+            <p class="label"><b>Form {{ formNo or "WR-000" }}</b> · Rev. 12/26 · <a href="{{ L.rss }}">RSS</a></p>
             <p class="label">Submit all feedback to <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
 {%- endblock %}
           </div>
@@ -68,11 +68,6 @@
     </section>
   </div>
 
-  <nav class="tabs" aria-label="Divisions">
-  {%- for d in divisions %}
-    <a class="tab" href="{{ L.division }}{{ d.code }}/" data-division="{{ d.code }}" title="{{ d.name }}"{% if d.code == bodyDivision %} aria-current="true"{% endif %}><span class="insignia" data-insignia="{{ d.code }}"></span><span>{{ d.code | upper }}</span></a>
-  {%- endfor %}
-  </nav>
 </main>
 {%- block extras %}{% endblock %}
 

@@ -8,6 +8,7 @@
 {%- set bodyClass = "i-doc" -%}
 {%- set bodyDivision = division -%}
 {%- set bodyDoc = info.doc -%}
+{%- set formNo = "WR-100" -%}
 {%- set V = verdict | verdict -%}
 
 {%- block fields %}
@@ -15,7 +16,7 @@
           <div><div class="label">Doc. No.</div><div class="val">{{ info.doc }}</div></div>
           <div><div class="label">Date</div><div class="val">{{ page.date | ymd }}</div></div>
           <div><div class="label">By</div><div class="val">{{ site.author }}</div></div>
-          <a class="i-div" href="{{ site.links.division }}{{ division }}/" data-division="{{ division }}" aria-label="Division index: {{ DIV }}"><span><span class="label">Division</span><b>{{ DIV }}</b></span><span class="insignia" data-insignia="{{ division }}"></span></a>
+          <div class="i-div" data-division="{{ division }}"><span><span class="label">Division</span><b>{{ DIV }}</b></span><span class="insignia" data-insignia="{{ division }}"></span></div>
         </div>
 {%- endblock %}
 

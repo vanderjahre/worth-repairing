@@ -38,10 +38,14 @@ export default function (cfg) {
   const md = createMarkdown();
   cfg.setLibrary("md", md);
   cfg.addFilter("md", (s = "") => md.render(s, { noLede: true })); // Markdown kept in _includes (the about text)
+  // no single word left alone on the last line of a paragraph: the last two
+  // words are joined by a non-breaking space
+  cfg.addFilter("nowidow", (html = "") => html.replace(/ ([^ <>]+)(\s*<\/p>)/g, " $1$2"));
   cfg.addFilter("head", (a = [], n) => a.slice(0, n));
+  // the date the site was built: what the header boxes show while nothing is on file
+  cfg.addGlobalData("built", () => new Date());
   cfg.addPlugin(rss); // absoluteUrl, htmlToAbsoluteUrls, dateToRfc3339 for feed.njk
   const site = readJSON("./_data/site.json");
-  const divisions = readJSON("./_data/divisions.json");
 
   // Stylesheets, scripts and the logo. They live here in site/assets (the
   // mockup's server borrows them). Keep everything the build reads inside
@@ -75,31 +79,6 @@ export default function (cfg) {
   };
   cfg.addCollection("register", register);
 
-  // division pages: each division's rows, a sheet of site.perDivision at a time
-  cfg.addCollection("divisionPages", (c) => {
-    const rows = register(c);
-    const pages = [];
-    for (const d of divisions) {
-      const mine = rows.filter((r) => r.division === d.code);
-      const n = Math.max(1, Math.ceil(mine.length / site.perDivision));
-      const href = (i) => `${site.links.division}${d.code}/${i > 1 ? i + "/" : ""}`;
-      const span = (i) => {
-        const s = mine.slice((i - 1) * site.perDivision, i * site.perDivision);
-        return s.length ? { first: s[0].date, last: s[s.length - 1].date } : null;
-      };
-      for (let i = 1; i <= n; i++) {
-        pages.push({
-          division: d, page: i, pages: n, total: mine.length,
-          rows: mine.slice((i - 1) * site.perDivision, i * site.perDivision),
-          from: (i - 1) * site.perDivision + 1,
-          url: href(i),
-          newer: i > 1 ? { url: href(i - 1), page: i - 1, span: span(i - 1) } : null,
-          older: i < n ? { url: href(i + 1), page: i + 1, span: span(i + 1) } : null,
-        });
-      }
-    }
-    return pages;
-  });
 
   // ---- filters ---------------------------------------------------------------
   cfg.addFilter("ymd", (d) => {

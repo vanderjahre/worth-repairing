@@ -17,12 +17,13 @@ permalink: "/entries/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber 
 {%- set current = "entries" -%}
 {%- set barcode = "WR002REGISTER" -%}
 {%- set pgText = p + "/" + n -%}
+{%- set latest = collections.register[0].date if total else built -%}
 
 {%- block fields %}
         <div class="i-fields">
           <div><div class="label">Doc. No.</div><div class="val">WR-002</div></div>
-          <div><div class="label">Register</div><div class="val">All entries</div></div>
-          <div><div class="label">Sheet</div><div class="val">{{ p }} of {{ n }}</div></div>
+          <div><div class="label">Date</div><div class="val">{{ latest | ymd }}</div></div>
+          <div><div class="label">By</div><div class="val">{{ site.author }}</div></div>
         </div>
 {%- endblock %}
 
@@ -56,7 +57,3 @@ permalink: "/entries/{% if pagination.pageNumber > 0 %}{{ pagination.pageNumber 
             </div>
 {%- endblock %}
 
-{%- block foot %}
-            <p class="label"><b>Form WR-002</b> · Rev. 12/26 · <a href="{{ site.links.rss }}">RSS</a></p>
-            <p class="label">Submit all feedback to <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
-{%- endblock %}
