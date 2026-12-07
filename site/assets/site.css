@@ -39,12 +39,7 @@
   --graphite: #4d4b47;
 }
 
-[data-division="rmd"] { --accent: #e3a20c; --on-accent: #1c1b18; }
-[data-division="amr"] { --accent: #d9481c; --on-accent: #1c1b18; }
-[data-division="sfd"] { --accent: #c3172b; --on-accent: #f3ecdc; }
-[data-division="tnr"] { --accent: #2b8a7e; --on-accent: #1c1b18; }
-[data-division="rcd"] { --accent: #2f5ea8; --on-accent: #f3ecdc; }
-[data-division="hq"]  { --accent: #e8571e; --on-accent: #1c1b18; }
+/* every division prints in the site's orange (the codes and logos stay) */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--desk); color: var(--ink); }

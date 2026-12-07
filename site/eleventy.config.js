@@ -15,11 +15,6 @@ const readJSON = (f) => JSON.parse(fs.readFileSync(new URL(f, import.meta.url), 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const oneBlock = (html) => html.replace(/\n\s*\n/g, "\n"); // a blank line would end Markdown's HTML block
 
-const KIND_CODE = {
-  "service report": "SR", "technical note": "TN", "field report": "FR",
-  essay: "ES", "public bulletin": "PB", "interactive demo": "DM",
-};
-
 // an entry's "verdict:" front matter: was it worth repairing? The stamp under
 // the title, the Verdict box in the header and the mark in the lists.
 const VERDICTS = {
@@ -86,12 +81,12 @@ export default function (cfg) {
     return `${x.getUTCFullYear()}.${String(x.getUTCMonth() + 1).padStart(2, "0")}.${String(x.getUTCDate()).padStart(2, "0")}`;
   });
 
-  // document number, and previous / next in the same division
+  // document number: the division and a count within it (RCD-0001)
   const docNo = (entry, all) => {
     if (entry.data.doc) return entry.data.doc;
     const div = entry.data.division;
     const n = all.filter((e) => e.data.division === div).indexOf(entry) + 1;
-    return `${div.toUpperCase()}-${KIND_CODE[entry.data.kind] || "XX"}-${String(n).padStart(4, "0")}`;
+    return `${div.toUpperCase()}-${String(n).padStart(4, "0")}`;
   };
   cfg.addFilter("entryInfo", (all = [], url) => {
     const me = all.find((e) => e.url === url);

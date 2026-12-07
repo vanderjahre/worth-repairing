@@ -801,9 +801,15 @@ body.has-margin .pile:not(.unpaged) .i-close.has-verdict { margin-right: -150px;
 @media (prefers-reduced-motion: reduce) { .i-route5 > .go-rand:hover .swirl { animation-duration: 6s; } }
 body.indie .i-route > a.none:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); cursor: default; }
 @media (max-width: 719px) {
-  .i-route.i-route5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .i-route5 > .go-next { border-left: 0; }
-  .i-route5 > :is(.go-next, .go-latest) { border-top: 1px solid var(--ink); }
+  /* two rows: Previous / Next on top, First / Random / Latest under them */
+  .i-route.i-route5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .i-route5 > :is(.go-prev, .go-next) { grid-column: span 3; order: 1; }
+  .i-route5 > :is(.go-first, .go-rand, .go-latest) { grid-column: span 2; order: 2; border-top: 1px solid var(--ink); }
+  .i-route5 > .go-rand { order: 3; }
+  .i-route5 > .go-latest { order: 4; }
+  .i-route5 > .all { order: 5; }
+  .i-route5 > :is(.go-prev, .go-first) { border-left: 0; }
+  .i-route5 > :is(.go-next, .go-rand, .go-latest) { border-left: 1px solid var(--ink); }
 }
 
 /* Newer / older on the entries and division pages: plain labels like the
@@ -845,3 +851,36 @@ body.indie .i-about-text p { font-size: 13px; line-height: 19px; margin-bottom: 
    paragraph doesn't end on a lone word (the about text also joins its last
    two words, which works everywhere) */
 body.indie p { text-wrap: pretty; }
+
+/* ==========================================================================
+   PHOTOS, PLAIN: printed straight onto the sheet like the portrait on the
+   index, no border, tape or tilt, with a "Fig. N" caption under each. The
+   figures in an entry (photos and plates) are numbered in order.
+   ========================================================================== */
+body.indie { counter-reset: fig; }
+body.indie :is(.photo, .photos .photo, .photo.wide) { --tilt: 0deg; transform: none; background: none; box-shadow: none; }
+body.indie .photo { margin: 24px 0; width: min(100%, 520px); }
+body.indie .photo.wide { width: 100%; }
+body.indie .photo .print { padding: 0; }
+body.indie .photo .print::after, body.indie .photo::before, body.indie .photo::after { display: none; }
+body.indie .photo img { filter: none; }
+body.indie .photos { gap: 18px; padding-left: 0; margin: 24px 0; max-width: none; }
+body.indie .photos .photo, body.indie .photos .photo + .photo { margin: 0; }
+body.indie :is(.photo, .i-fig) figcaption {
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; line-height: 14px;
+  color: var(--ink-soft); padding: 0; min-height: 0; margin-top: 9px;
+}
+body.indie .flow :is(.photo, .i-fig, .i-lamp) { counter-increment: fig; }
+body.indie .flow :is(.photo, .i-fig, .i-lamp) figcaption::before { content: "Fig. " counter(fig) " · "; }
+body.indie .photo-up { background: none; }
+body.indie .photo-up figcaption { color: var(--paper); }
+
+/* An entry's drawing beside its opening paragraph, like fig. 1 on the index
+   (the canvas and its motion come from a script in the entry's folder) */
+body.indie .i-lamp { float: right; width: 188px; margin: -6px 0 10px 26px; }
+body.indie .i-lamp canvas { display: block; width: 100%; aspect-ratio: 200 / 204; }
+body.indie .i-lamp figcaption { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; line-height: 14px; color: var(--ink-soft); text-align: center; margin-top: 2px; }
+body.indie .i-lamp ~ :is(h2, figure, .photos, table, .i-table) { clear: both; }
+@media (max-width: 719px) {
+  body.indie .i-lamp { float: none; width: min(70%, 220px); margin: 0 auto 14px; }
+}

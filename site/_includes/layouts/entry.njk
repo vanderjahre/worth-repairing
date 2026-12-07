@@ -22,7 +22,7 @@
 
 {%- block flow %}
             <h1 class="i-title"{% if title_size %} style="font-size:{{ title_size }}px"{% endif %}>{{ title }}</h1>
-            <p class="i-meta">{{ kind }} · <b>{{ page.date | ymd }}</b>{% if took %} · {{ took }}{% endif %}</p>
+            <p class="i-meta"><b>{{ page.date | ymd }}</b>{% if took %} · {{ took }}{% endif %}</p>
 
 {{ parts[0] | safe }}
 {%- if files.length %}

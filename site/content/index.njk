@@ -26,7 +26,7 @@ permalink: /
               <div class="i-hero-text">
                 <h1 class="i-title">worth repairing<span class="dot">.</span></h1>
                 <p class="i-lede">A blog about creativity &amp; reflection through the lens of maintenance &amp; repair.</p>
-                <p class="i-small">Updated {{ latest | ymd }} · {{ rows.length }} docs on file · <a href="{{ site.links.rss }}">RSS</a></p>
+                <p class="i-small">Updated {{ latest | ymd }} · {{ rows.length }} doc{{ "" if rows.length == 1 else "s" }} on file · <a href="{{ site.links.rss }}">RSS</a></p>
               </div>
               <figure class="i-orbit" aria-hidden="true">
                 <canvas></canvas>

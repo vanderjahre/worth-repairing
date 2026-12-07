@@ -26,6 +26,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 // {doodle=gear at="300,-30" cap="next?"} → data-doodle, data-doodle-at, data-doodle-cap
 // {break} {keep} {space=-1} {shrink} {shrink=85%}  → the fit controls
 // {.steps} on a list    → class i-steps
+// {size=60%} {size=300} on a photo → its width (photoHTML)
 export function shorthand(list) {
   const out = [];
   for (const [k, v] of list) {
@@ -108,7 +109,12 @@ function photoHTML(img, env) {
   const fig = [];
   const classes = ["photo", ...(get("class") || "").split(/\s+/).filter(Boolean)];
   fig.push(["class", classes.join(" ")]);
-  if (ratio) fig.push(["style", `--ar: ${ratio.split("/").map((s) => s.trim()).join(" / ")}`]);
+  // {size=60%} or {size=300}: the photo's width, of the text column or in px
+  const sz = get("size");
+  const style = [];
+  if (ratio) style.push(`--ar: ${ratio.split("/").map((s) => s.trim()).join(" / ")}`);
+  if (sz) style.push(`width: ${/^\d+(\.\d+)?$/.test(sz) ? sz + "px" : sz}`);
+  if (style.length) fig.push(["style", style.join("; ")]);
   for (const [k, v] of a) if (k.startsWith("data-") || k === "id") fig.push([k, v]);
 
   const imgA = [["src", src]];
