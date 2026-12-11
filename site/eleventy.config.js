@@ -1,7 +1,7 @@
 // worth repairing: the Eleventy build.
 //   npm start        dev server on http://localhost:8080, rebuilds on save
 //   npm run build    writes _site/
-// Entries are Markdown (content/entries/<date>-<slug>/index.md); every page
+// Entries are Markdown (content/entries/<slug>/index.md); every page
 // is printed on _includes/layouts/base.njk. paper.js paginates in the browser,
 // exactly as in the mockup. Setup: README.md. Writing: ../mockup/AUTHORING.md.
 
@@ -46,12 +46,54 @@ export default function (cfg) {
   // mockup's server borrows them). Keep everything the build reads inside
   // site/: a watched folder outside it makes the dev server miss layout edits.
   cfg.addPassthroughCopy("assets");
-  // Photos, diagrams and attachments that sit next to an entry
-  cfg.addPassthroughCopy("content/entries/**/*.{jpg,jpeg,png,webp,gif,svg,pdf,py,ino,zip,stl,step,txt,csv}");
-  // Scripts, data and media for interactive figures, next to the entry that
-  // uses them (only inside an entry's own folder, so entries.11tydata.json
-  // stays out of the site)
-  cfg.addPassthroughCopy("content/entries/*/**/*.{js,mjs,json,css,glb,gltf,mp3,wav,mp4,webm}");
+  // Drafts: an entry with "draft: true" in its front matter shows on the dev
+  // server (npm start) with a DRAFT stamp, but the published build (npm run
+  // build) leaves its whole folder out: no page, no photos, no place in the
+  // lists, the feed or the document numbers.
+  const publishing = process.env.ELEVENTY_RUN_MODE === "build";
+  const ENTRIES = "content/entries";
+  const isDraft = (dir) => {
+    for (const f of ["index.md", "index.html"]) {
+      const p = path.join(ENTRIES, dir, f);
+      if (!fs.existsSync(p)) continue;
+      const fm = fs.readFileSync(p, "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      return !!fm && /^draft:\s*(true|yes)\s*$/im.test(fm[1]);
+    }
+    return false;
+  };
+  const folders = fs.readdirSync(ENTRIES, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  const drafts = publishing ? folders.filter(isDraft) : [];
+  for (const d of drafts) cfg.ignores.add(`${ENTRIES}/${d}/**`);
+  const live = publishing ? folders.filter((d) => !drafts.includes(d)) : ["*"];
+  for (const d of live) {
+    // Photos, diagrams and attachments that sit next to an entry
+    cfg.addPassthroughCopy(`${ENTRIES}/${d}/**/*.{jpg,jpeg,png,webp,gif,svg,pdf,py,ino,zip,stl,step,txt,csv}`);
+    // Scripts, data and media for interactive figures, next to the entry that
+    // uses them (only inside an entry's own folder, so entries.11tydata.json
+    // stays out of the site)
+    cfg.addPassthroughCopy(`${ENTRIES}/${d}/**/*.{js,mjs,json,css,glb,gltf,mp3,wav,mp4,webm}`);
+  }
+  // The dev server only copies those files when it starts, so it also serves
+  // them straight from the entry folders: a photo dropped in while it runs
+  // shows up without a restart. (The published build is unaffected.)
+  const MIME = { jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif",
+    svg: "image/svg+xml", pdf: "application/pdf", js: "text/javascript", mjs: "text/javascript", json: "application/json",
+    css: "text/css", txt: "text/plain", csv: "text/csv", mp3: "audio/mpeg", wav: "audio/wav", mp4: "video/mp4", webm: "video/webm" };
+  cfg.setServerOptions({
+    middleware: [(req, res, next) => {
+      let url;
+      try { url = decodeURIComponent((req.url || "").split("?")[0]); } catch { return next(); }
+      if (url.startsWith("/entries/") && url.includes("..")) { res.statusCode = 404; return res.end("Not found"); }
+      const m = url.match(/^\/entries\/([^/]+)\/(.+\.([a-z0-9]+))$/i);
+      const type = m && MIME[m[3].toLowerCase()];
+      const file = type && path.resolve(ENTRIES, m[1], m[2]);
+      if (!file || !file.startsWith(path.resolve(ENTRIES) + path.sep) || !fs.existsSync(file)) return next();
+      res.setHeader("Content-Type", type);
+      res.setHeader("Cache-Control", "no-store");
+      fs.createReadStream(file).pipe(res);
+    }],
+  });
+  if (drafts.length) console.log(`[worth repairing] drafts left out: ${drafts.join(", ")}`);
 
   // every entry, oldest first (document numbers count up in this order).
   // index.md for written entries, index.html for demos.
@@ -64,7 +106,7 @@ export default function (cfg) {
   const register = (c) => {
     const real = c.getFilteredByGlob("content/entries/*/index.{md,html}").map((e) => ({
       date: e.date, division: e.data.division, title: e.data.title, kind: e.data.kind,
-      url: e.url, demo: e.data.kind === "interactive demo", mark: e.data.index_mark,
+      url: e.url, demo: e.data.kind === "interactive demo", mark: e.data.index_mark, draft: !!e.data.draft,
       verdict: verdict(e.data.verdict),
     }));
     const fake = site.placeholders

@@ -881,6 +881,14 @@ body.indie .i-lamp { float: right; width: 188px; margin: -6px 0 10px 26px; }
 body.indie .i-lamp canvas { display: block; width: 100%; aspect-ratio: 200 / 204; }
 body.indie .i-lamp figcaption { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; line-height: 14px; color: var(--ink-soft); text-align: center; margin-top: 2px; }
 body.indie .i-lamp ~ :is(h2, figure, .photos, table, .i-table) { clear: both; }
+body.indie .i-saw { width: 230px; }
+body.indie .i-saw canvas { aspect-ratio: 240 / 186; }
+body.indie .i-chisel { width: 230px; }
+body.indie .i-chisel canvas { aspect-ratio: 240 / 156; cursor: pointer; }
 @media (max-width: 719px) {
   body.indie .i-lamp { float: none; width: min(70%, 220px); margin: 0 auto 14px; }
+  body.indie :is(.i-saw, .i-chisel) { width: min(85%, 280px); }
 }
+
+/* draft: true (only ever seen on the dev server; the published build leaves drafts out) */
+.i-draft { display: inline-block; margin-left: 8px; padding: 1px 6px 0; border: 1.5px solid var(--accent); color: var(--accent); font: 700 10px/1.5 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; vertical-align: 1px; transform: rotate(-2deg); }

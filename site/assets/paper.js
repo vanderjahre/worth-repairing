@@ -676,6 +676,22 @@
   });
   addEventListener("popstate", () => goToHash(false));
 
+  // An entry's title stays on one line: a title too long for the sheet comes
+  // down in size until it fits, but no smaller than 70% (past that it wraps).
+  // "title_size:" in the front matter sets it by hand and is left alone.
+  // Run after pagination: a smaller title only ever frees space.
+  function fitTitles() {
+    $$("h1.i-title").forEach((h) => {
+      if (h.closest(".i-hero") || h.style.fontSize) return;
+      const base = parseFloat(getComputedStyle(h).fontSize);
+      h.style.whiteSpace = "nowrap";
+      const need = h.scrollWidth, room = h.clientWidth;
+      h.style.whiteSpace = "";
+      if (need <= room) return;
+      h.style.fontSize = Math.max(base * 0.7, Math.floor(base * room / need * 10) / 10 - 0.5) + "px";
+    });
+  }
+
   const toysSrc = document.currentScript && document.currentScript.dataset.toys;
 
   // the handwriting face is only requested once a note exists, so ask for it up front
@@ -696,6 +712,7 @@
       sheets = [proto];
       addEventListener("resize", () => { if (innerWidth >= NARROW) location.reload(); });
     }
+    fitTitles();
     renderMarginalia(sheets);
     if (FIT) fitOverlay(sheets);
     keepMarginaliaInPlace(sheets);

@@ -42,8 +42,20 @@ content/entries/2026-10-30-bench-grinder/
 In short: `npm install` once, then `npm start` in `site/` for a dev server
 on http://localhost:8080 that rebuilds on save.
 
-An entry is a folder: `site/content/entries/<date>-<slug>/index.md`, with its
-photos, SVG plates and attachments beside it. The folder name is its address.
+An entry is a folder: `site/content/entries/<slug>/index.md`, with its
+photos, SVG plates and attachments beside it. The folder name is its address
+(`standard-interfaces/` becomes /entries/standard-interfaces/); the date comes
+from `date:` in the front matter. Name the folder after the topic and leave it
+alone once the entry is published.
+
+To work on an entry before it goes out, put `draft: true` in its front matter.
+The dev server shows it with a DRAFT stamp; the published build leaves the whole
+folder out (page, photos, lists, feed, document numbers). To publish it, delete
+that line, set `date:` to the day it goes out, and push. Document numbers count
+in date order, so a date earlier than an entry already published renumbers it.
+
+If a published entry ever moves, add its old address to `site/_data/moved.json`
+so links to it keep working.
 
 The stylesheets and scripts live in `site/assets`. The mockup pages borrow
 them (`mockup/serve.mjs` serves `/assets/` from there), so there is one

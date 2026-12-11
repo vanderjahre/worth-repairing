@@ -139,7 +139,7 @@ site/
     register.njk              /entries/    the register, 15 per sheet
     404.njk                   /404.html    "not on file", for any missing address
     feed.njk                  /feed.xml    Atom feed of real entries
-    entries/<date>-<slug>/    one folder per entry
+    entries/<slug>/           one folder per entry (draft: true keeps it off the site)
   _includes/
     layouts/base.njk          the paper every page is printed on
     layouts/entry.njk         an entry: header box, end matter, previous/next

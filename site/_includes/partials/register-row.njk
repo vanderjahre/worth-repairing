@@ -1,2 +1,2 @@
 {#- one row of the register (the entries page). Expects r. -#}
-<li><span class="d">{{ r.date | ymd }}</span><span>{% if r.url %}<a href="{{ r.url }}"{% if r.demo %} data-demo{% endif %}>{{ r.title }}</a>{% else %}<a>{{ r.title }}</a>{% endif %}</span><span class="c" data-division="{{ r.division }}">{{ r.division | upper }}</span></li>
+<li><span class="d">{{ r.date | ymd }}</span><span>{% if r.url %}<a href="{{ r.url }}"{% if r.demo %} data-demo{% endif %}>{{ r.title }}</a>{% if r.draft %} <span class="i-draft">Draft</span>{% endif %}{% else %}<a>{{ r.title }}</a>{% endif %}</span><span class="c" data-division="{{ r.division }}">{{ r.division | upper }}</span></li>

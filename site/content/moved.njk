@@ -1,0 +1,24 @@
+---
+pagination:
+  data: moved
+  size: 1
+  alias: from
+permalink: "{{ from }}index.html"
+eleventyExcludeFromCollections: true
+---
+{#- An entry that changed address: the old one forwards to the new (_data/moved.json). -#}
+{%- set to = moved[from] -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved · {{ site.title }}</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{{ to | absoluteUrl(site.url) }}">
+<meta http-equiv="refresh" content="0; url={{ to }}">
+<script>location.replace({{ to | dump | safe }} + location.hash);</script>
+</head>
+<body>
+<p>This entry has moved to <a href="{{ to }}">{{ to | absoluteUrl(site.url) }}</a>.</p>
+</body>
+</html>
