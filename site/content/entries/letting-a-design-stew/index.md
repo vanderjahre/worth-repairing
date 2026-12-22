@@ -1,7 +1,7 @@
 ---
 title: "Letting a Design Stew"
 date: 2026-12-17
-division: rmd
+division: amr
 ---
 <figure class="i-lamp i-saw" aria-label="A side-on drawing of a cartoon brain soaking in a bowl of stew, bits of carrot, potato and pea at the top, steam rising around it. Move the mouse over it and the brain bobs and tilts in the stew.">
 <canvas></canvas>
